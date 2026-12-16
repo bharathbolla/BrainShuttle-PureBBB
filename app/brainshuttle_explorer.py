@@ -1096,22 +1096,27 @@ def main():
 
         st.markdown("---")
         st.markdown("### Live Interactive 3D Conformer Viewer")
-        st.caption("3D Visual Highlight Filters (Display Only — highlights motifs if present in the peptide without modifying the sequence):")
+        st.caption("3D Visual Highlight Filters (Display Only — enabled exclusively for motifs physically present in the active peptide):")
+        has_cys = edited_seq.count("C") >= 1
+        has_cat = any(a in edited_seq for a in ("R", "K"))
+        has_aro = any(a in edited_seq for a in ("W", "F", "Y"))
+        has_acd = any(a in edited_seq for a in ("D", "E"))
+
         t1_ov1, t1_ov2, t1_ov3, t1_ov4, t1_ov5 = st.columns(5)
         with t1_ov1:
-            t1_cys = st.checkbox("Highlight 2-Cys S-S Loop", value=True, key="t1_cys", help="Display-only highlight: shows Cys residues & green S-S bridge if present.")
+            t1_cys = st.checkbox("Highlight 2-Cys S-S Loop", value=has_cys, disabled=not has_cys, key=f"t1_cys_{has_cys}", help="Display-only highlight: shows Cys residues & green S-S bridge when present.")
         with t1_ov2:
-            t1_cat = st.checkbox("Highlight Cationic Arg/Lys", value=True, key="t1_cat", help="Display-only highlight: shows blue Arg/Lys side chains if present.")
+            t1_cat = st.checkbox("Highlight Cationic Arg/Lys", value=has_cat, disabled=not has_cat, key=f"t1_cat_{has_cat}", help="Display-only highlight: shows blue Arg/Lys side chains when present.")
         with t1_ov3:
-            t1_aro = st.checkbox("Highlight Trp/Aromatic", value=True, key="t1_aro", help="Display-only highlight: shows amber Trp/Phe/Tyr anchors if present.")
+            t1_aro = st.checkbox("Highlight Trp/Aromatic", value=has_aro, disabled=not has_aro, key=f"t1_aro_{has_aro}", help="Display-only highlight: shows amber Trp/Phe/Tyr anchors when present.")
         with t1_ov4:
-            t1_acd = st.checkbox("Highlight Acidic D/E", value=True, key="t1_acd", help="Display-only highlight: shows crimson Asp/Glu residues if present.")
+            t1_acd = st.checkbox("Highlight Acidic D/E", value=has_acd, disabled=not has_acd, key=f"t1_acd_{has_acd}", help="Display-only highlight: shows crimson Asp/Glu residues when present.")
         with t1_ov5:
             t1_lbl = st.checkbox("Show 3D Residue Labels", value=True, key="t1_lbl", help="Display-only toggle: shows residue position tags on highlighted motifs.")
 
         t1_overlays = {
-            "cys": t1_cys, "cationic": t1_cat, "aromatic": t1_aro,
-            "acidic": t1_acd, "hydrophobic": False, "labels": t1_lbl, "surface": True,
+            "cys": t1_cys and has_cys, "cationic": t1_cat and has_cat, "aromatic": t1_aro and has_aro,
+            "acidic": t1_acd and has_acd, "hydrophobic": False, "labels": t1_lbl, "surface": True,
         }
         t1_pdb, t1_src = fetch_3d_pdb(edited_seq, close_disulfide=True)
         if edited_seq != seq_clean:
