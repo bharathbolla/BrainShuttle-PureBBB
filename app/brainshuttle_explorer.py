@@ -803,13 +803,13 @@ def render_3dmol_viewer(
         style_cmds.append(
             'viewer.addStyle({resn: ["CYS"]}, '
             '{cartoon: {color: "#009E73"}, stick: {color: "#009E73", radius: 0.30}, '
-            'sphere: {atom: "SG", radius: 0.65, color: "#EAB308"}});'
+            'sphere: {atom: "SG", radius: 0.65, color: "#009E73"}});'
         )
         if overlays.get("surface", True):
             style_cmds.append(
                 'try { viewer.addSurface($3Dmol.SurfaceType.VDW, {opacity: 0.28, color: "#009E73"}, {resn: ["CYS"]}); } catch(e) {}'
             )
-        # Parse exact SG sulfur coordinates from PDB and draw explicit yellow S-S bridge cylinder + distance label
+        # Parse exact SG sulfur coordinates from PDB and draw explicit green S-S bridge cylinder + distance label
         sg_coords = []
         for line in pdb_text.splitlines():
             if line.startswith(("ATOM", "HETATM")) and line[12:16].strip() == "SG":
@@ -826,12 +826,12 @@ def render_3dmol_viewer(
             style_cmds.append(
                 f'viewer.addCylinder({{start: {{x:{x1:.3f}, y:{y1:.3f}, z:{z1:.3f}}}, '
                 f'end: {{x:{x2:.3f}, y:{y2:.3f}, z:{z2:.3f}}}, '
-                'radius: 0.28, color: "#FACC15", fromCap: 1, toCap: 1});'
+                'radius: 0.28, color: "#009E73", fromCap: 1, toCap: 1});'
             )
             style_cmds.append(
                 f'viewer.addLabel("S-S: {ss_dist:.2f} A", {{position: {{x:{mx:.3f}, y:{my:.3f}, z:{mz:.3f}}}, '
-                'fontSize: 11, fontColor: "#000000", backgroundColor: "#FEF08A", '
-                'borderColor: "#000000", borderThickness: 1.5, inFront: true});'
+                'fontSize: 11, fontColor: "#000000", backgroundColor: "#D1FAE5", '
+                'borderColor: "#009E73", borderThickness: 1.5, inFront: true});'
             )
             ss_dist_txt = f" (S-S = {ss_dist:.2f} A)"
         loop_tag = "2-Cys Disulfide Loop (L27 #588 / L30H4)" if len(cys_pos) >= 2 else "Unpaired Cys Thiol"
