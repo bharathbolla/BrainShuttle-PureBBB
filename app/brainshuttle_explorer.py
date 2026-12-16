@@ -1142,22 +1142,22 @@ def main():
             ]
 
             prev_p = p_orig
+            cum_pos_style: dict[int, tuple[str, str]] = {}
             for s_idx, step in enumerate(step_history):
                 step_seq = step["seq"]
                 step_p = score_peptide(bundle, step_seq)[0]
                 is_final = (s_idx == len(step_history) - 1)
+                for p1 in step["new_pos"]:
+                    cum_pos_style[p1] = (step["bg"], step["fg"])
                 cells = []
                 for i, ch in enumerate(step_seq):
                     p1 = i + 1
-                    if p1 in step["new_pos"]:
+                    if p1 in cum_pos_style and ch != seq_clean[i]:
+                        c_bg, c_fg = cum_pos_style[p1]
+                        border_w = "2px" if p1 in step["new_pos"] else "1.5px"
                         cells.append(
                             f'<td style="text-align:center;font-family:monospace;font-size:14px;font-weight:700;'
-                            f'background:{step["bg"]};color:{step["fg"]};border:1.5px solid #000000;border-radius:4px;padding:3px 6px;">{ch}</td>'
-                        )
-                    elif ch != seq_clean[i]:
-                        cells.append(
-                            f'<td style="text-align:center;font-family:monospace;font-size:14px;font-weight:600;'
-                            f'background:#F1F5F9;color:#000000;border:1px solid #94A3B8;border-radius:4px;padding:3px 6px;">{ch}</td>'
+                            f'background:{c_bg};color:{c_fg};border:{border_w} solid #000000;border-radius:4px;padding:3px 6px;">{ch}</td>'
                         )
                     else:
                         cells.append(
