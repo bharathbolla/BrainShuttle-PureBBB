@@ -358,8 +358,17 @@ def apply_peptide_edits(
 
     if add_cys_loop:
         new_pos = []
-        if s.count("C") < 2 and len(s) >= 6:
-            for idx in (1, len(s) - 2):
+        if s.count("C") < 2 and len(s) >= 5:
+            target_pair = (0, len(s) - 1) if len(s) == 5 else (1, len(s) - 2)
+            # If 1 Cys already exists, keep it and place the 2nd Cys at the opposite end
+            existing_c = [i for i, ch in enumerate(s) if ch == "C"]
+            if len(existing_c) == 1:
+                c0 = existing_c[0]
+                c1 = (len(s) - 1) if c0 < len(s) // 2 else 0
+                targets = [c1]
+            else:
+                targets = list(target_pair)
+            for idx in targets:
                 if s[idx] != "C":
                     prev = s[idx]
                     s[idx] = "C"
@@ -1086,22 +1095,16 @@ def main():
                 st.success("SPPS Developability: CLEAN (0 synthetic liability flags).")
 
         st.markdown("---")
-        st.markdown("### Live Interactive 3D Conformer Viewer (Updates Automatically With White-Box Circuit Counterfactuals)")
-        t1_ov1, t1_ov2, t1_ov3, t1_ov4, t1_ov5 = st.columns(5)
+        st.markdown("### Live Interactive 3D Conformer Viewer (Auto-Highlights Active BBB Motifs)")
+        t1_ov1, t1_ov2 = st.columns(2)
         with t1_ov1:
-            t1_cys = st.checkbox("2-Cys S-S Loop", value=True, key="t1_cys")
+            t1_lbl = st.checkbox("Show 3D Residue Labels", value=True, key="t1_lbl")
         with t1_ov2:
-            t1_cat = st.checkbox("Cationic Arg/Lys", value=True, key="t1_cat")
-        with t1_ov3:
-            t1_aro = st.checkbox("Trp/Aromatic Anchor", value=True, key="t1_aro")
-        with t1_ov4:
-            t1_acd = st.checkbox("Acidic D/E Brake", value=True, key="t1_acd")
-        with t1_ov5:
-            t1_lbl = st.checkbox("3D Residue Labels", value=True, key="t1_lbl")
+            t1_surf = st.checkbox("Show Translucent Surface Halos", value=True, key="t1_surf")
 
         t1_overlays = {
-            "cys": t1_cys, "cationic": t1_cat, "aromatic": t1_aro,
-            "acidic": t1_acd, "hydrophobic": False, "labels": t1_lbl, "surface": True,
+            "cys": True, "cationic": True, "aromatic": True,
+            "acidic": True, "hydrophobic": False, "labels": t1_lbl, "surface": t1_surf,
         }
         t1_pdb, t1_src = fetch_3d_pdb(edited_seq, close_disulfide=True)
         if edited_seq != seq_clean:
