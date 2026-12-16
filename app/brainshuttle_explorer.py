@@ -1095,16 +1095,23 @@ def main():
                 st.success("SPPS Developability: CLEAN (0 synthetic liability flags).")
 
         st.markdown("---")
-        st.markdown("### Live Interactive 3D Conformer Viewer (Auto-Highlights Active BBB Motifs)")
-        t1_ov1, t1_ov2 = st.columns(2)
+        st.markdown("### Live Interactive 3D Conformer Viewer")
+        st.caption("3D Visual Highlight Filters (Display Only — highlights motifs if present in the peptide without modifying the sequence):")
+        t1_ov1, t1_ov2, t1_ov3, t1_ov4, t1_ov5 = st.columns(5)
         with t1_ov1:
-            t1_lbl = st.checkbox("Show 3D Residue Labels", value=True, key="t1_lbl")
+            t1_cys = st.checkbox("Highlight 2-Cys S-S Loop", value=True, key="t1_cys", help="Display-only highlight: shows Cys residues & green S-S bridge if present.")
         with t1_ov2:
-            t1_surf = st.checkbox("Show Translucent Surface Halos", value=True, key="t1_surf")
+            t1_cat = st.checkbox("Highlight Cationic Arg/Lys", value=True, key="t1_cat", help="Display-only highlight: shows blue Arg/Lys side chains if present.")
+        with t1_ov3:
+            t1_aro = st.checkbox("Highlight Trp/Aromatic", value=True, key="t1_aro", help="Display-only highlight: shows amber Trp/Phe/Tyr anchors if present.")
+        with t1_ov4:
+            t1_acd = st.checkbox("Highlight Acidic D/E", value=True, key="t1_acd", help="Display-only highlight: shows crimson Asp/Glu residues if present.")
+        with t1_ov5:
+            t1_lbl = st.checkbox("Show 3D Residue Labels", value=True, key="t1_lbl", help="Display-only toggle: shows residue position tags on highlighted motifs.")
 
         t1_overlays = {
-            "cys": True, "cationic": True, "aromatic": True,
-            "acidic": True, "hydrophobic": False, "labels": t1_lbl, "surface": t1_surf,
+            "cys": t1_cys, "cationic": t1_cat, "aromatic": t1_aro,
+            "acidic": t1_acd, "hydrophobic": False, "labels": t1_lbl, "surface": True,
         }
         t1_pdb, t1_src = fetch_3d_pdb(edited_seq, close_disulfide=True)
         if edited_seq != seq_clean:
