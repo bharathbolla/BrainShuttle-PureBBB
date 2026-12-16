@@ -165,6 +165,14 @@ def inject_css():
             text-align: center; border-radius: 50%; background: #E2E8F0; color: #000000 !important;
             border: 1px solid #000000; font-size: 0.68rem; font-weight: 800; cursor: help; margin-left: 4px;
         }
+        /* Discreet Bottom-Left Sidebar Authors (matching ChameleonCyc-Explorer) */
+        .bs-sidebar-authors {
+            margin-top: 10px; padding-top: 10px; border-top: 1px solid #CBD5E1;
+            font-size: 0.80rem; line-height: 1.45; color: #000000 !important;
+        }
+        .bs-sidebar-authors strong {
+            color: #000000 !important; font-weight: 700; display: block; margin-bottom: 2px;
+        }
         /* Mobile & Tablet Responsive Layout (<= 768px) */
         @media (max-width: 768px) {
             .block-container {
@@ -1003,6 +1011,16 @@ def main():
         spps_polish = st.checkbox("5. SPPS Developability Polish (Remove M / N-term Q,N)", value=False, help=TOOLTIPS["SPPS Status"])
         st.markdown("---")
         st.caption("Frozen Train_CV: n=557 | Val_Cal: n=57 | Locked Test: n=130 (<50% global ID, 0 shared 5-mers)")
+        st.markdown(
+            """
+            <div class="bs-sidebar-authors">
+              <strong>Authors</strong>
+              Bharath Kumar Bolla<br/>
+              Raghavender Surya Upadhayula
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     seq_clean = clean_sequence(raw_seq)
     if len(seq_clean) < 5 or len(seq_clean) > 30:
