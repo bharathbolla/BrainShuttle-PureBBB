@@ -2,9 +2,11 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-009E73.svg)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-0072B2.svg)](environment_lock.txt)
-[![Streamlit App](https://img.shields.io/badge/App-BrainShuttle--Explorer-E69F00.svg)](app/brainshuttle_explorer.py)
+[![Live Web App](https://img.shields.io/badge/Live_App-BrainShuttle--Explorer-E69F00.svg)](https://brainshuttle-explorer-189627569441.us-central1.run.app)
 
-Official reproducible code, SHA-256-locked homology-isolated datasets (`N = 744` linear 5-30 AA pure-BBB peptides), verified JSON benchmarks, and interactive **BrainShuttle-Explorer** web application.
+**Live Interactive Web App:** [https://brainshuttle-explorer-189627569441.us-central1.run.app](https://brainshuttle-explorer-189627569441.us-central1.run.app)
+
+Official reproducible code, SHA-256-locked homology-isolated datasets (`N = 744` linear 5-30 AA pure-BBB peptides), verified JSON benchmarks, `JCIM_Submission_v4` manuscript & SI (`paper/`), and interactive **BrainShuttle-Explorer** web application.
 
 ## Key Scientific Contributions
 1. **Strict 4-Criterion Zero-Leakage Benchmark (`N = 744`):** Connected-component homology isolation (`<50%` global identity, `<80%` semi-global identity, `0` shared 5-mers, retro-inverso barrier) across `Train_CV (557)`, `Val_Cal (57)`, and `Test_Holdout (130)`.
