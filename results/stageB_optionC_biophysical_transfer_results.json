@@ -1,0 +1,1117 @@
+{
+  "study_status": "exploratory_post_gateC_transfer_ablation",
+  "option": "Option C: External Biophysical Transfer Learning (CycPeptMPDB log P_app + Fold-Symmetric APD3 Hard Negatives)",
+  "runtime_assertions_verified": 81,
+  "peak_cuda_vram_gb": 0.0664,
+  "elapsed_sec": 914.5,
+  "cycpeptmpdb_oracle_scaffold_cv": {
+    "n_cycpeptmpdb": 7334,
+    "lgb_scaffold_cv_r2": 0.3569,
+    "lgb_scaffold_cv_spearman": 0.6662,
+    "lgb_scaffold_cv_rmse": 0.8573,
+    "lgb_scaffold_cv_highperm_auroc": 0.8303,
+    "ridge_scaffold_cv_r2": 0.2522,
+    "ridge_scaffold_cv_spearman": 0.5755,
+    "elapsed_sec": 44.2
+  },
+  "c1b_vs_matched_biochem_control_paired": {
+    "delta_auroc": 0.0145,
+    "delta_auroc_ci95_strat": [
+      -0.0007,
+      0.0318
+    ],
+    "delta_auroc_p_strat": 0.063,
+    "delta_auroc_ci95_cluster": [
+      -0.0058,
+      0.0382
+    ],
+    "delta_auroc_p_cluster": 0.173,
+    "delta_f1": 0.0235,
+    "delta_f1_ci95_strat": [
+      -0.0224,
+      0.0657
+    ],
+    "delta_f1_p_strat": 0.315,
+    "delta_f1_ci95_cluster": [
+      -0.0278,
+      0.0701
+    ],
+    "delta_f1_p_cluster": 0.346
+  },
+  "apd3_soft_augmentation_mean_lambda": {
+    "Station1_L6_L8": 0.2767,
+    "Station3_L24_L32": 0.08
+  },
+  "lofo_stack_mean_weights": {
+    "C3_DualTransfer_Only": {
+      "C1b_CycPept_Transfer_BioChem": 0.25,
+      "C2a_APD3_LyticContrast": 0.1021,
+      "C2b_St1_SoftAPD3": 0.3464,
+      "C2b_St3_SoftAPD3": 0.3015
+    },
+    "M12a_OptionC_Additive_GrandStack": {
+      "ESM2_Station1": 0.1648,
+      "ESM2_Station3": 0.1759,
+      "M6_TopKSAE_Peak": 0.1547,
+      "M3_2DChemEnsemble": 0.1162,
+      "M2_EdgeMPNN_Mean": 0.0579,
+      "M7_UnifiedLoRA": 0.0062,
+      "C1b_CycPept_Transfer_BioChem": 0.095,
+      "C2a_APD3_LyticContrast": 0.0353,
+      "C2b_ESM2_SoftAPD3": 0.1939
+    },
+    "M12b_OptionC_Replaced_GrandStack": {
+      "C2b_St1_SoftAPD3": 0.2232,
+      "C2b_St3_SoftAPD3": 0.1996,
+      "M6_TopKSAE_Peak": 0.1845,
+      "C1b_CycPept_Transfer_BioChem": 0.1177,
+      "C2a_APD3_LyticContrast": 0.0521,
+      "M3_2DChemEnsemble": 0.1318,
+      "M2_EdgeMPNN_Mean": 0.0722,
+      "M7_UnifiedLoRA": 0.0189
+    },
+    "M12c_OptionC_TriPLM_DualTransfer": {
+      "C2b_St1_SoftAPD3": 0.1866,
+      "C2b_St3_SoftAPD3": 0.1458,
+      "B1_ProtT5_MultiStation": 0.1952,
+      "B2_ESMC600M_LastLayer_L36": 0.058,
+      "M6_TopKSAE_Peak": 0.1434,
+      "C1b_CycPept_Transfer_BioChem": 0.0908,
+      "C2a_APD3_LyticContrast": 0.0225,
+      "M3_2DChemEnsemble": 0.1063,
+      "M2_EdgeMPNN_Mean": 0.0514
+    }
+  },
+  "methodological_notes": {
+    "train_cv_oof_calibration_note": "Train_CV OOF Brier/ECE/F1 are post-Platt/post-threshold diagnostics on Train_CV, and Level-1 LOFO stacking has standard second-order OOF coupling; Val_Cal and Test_Holdout remain 100% out-of-sample.",
+    "conformal_exchangeability_note": "All Option C stacks (C3, M12a, M12b, M12c) use strictly identical Platt-calibrated probability logits across Train_CV/Val_Cal/Test_Holdout for all frozen Stage B / Option B views (f_val_cal == f_test).",
+    "locked_champions_reference": {
+      "M9_Test_AUROC": 0.7601,
+      "M9_Test_F1": 0.6667,
+      "M9_Test_MCC": 0.4778,
+      "M9_HNeg_Spec": 0.6111,
+      "M10_Conformal_Singleton_F1": 0.8302,
+      "M10_Mondrian_Cov": 0.9308,
+      "Station3_Test_AUROC": 0.7727
+    }
+  },
+  "tracks": {
+    "C1a_CycPept_ZeroShot_LogPapp": {
+      "train_cv_oof": {
+        "auroc": 0.6105,
+        "auprc": 0.5032,
+        "f1_cal": 0.5812,
+        "mcc_cal": 0.1291,
+        "brier": 0.2316,
+        "ece": 0.0132,
+        "th_cal": 0.31
+      },
+      "val_cal": {
+        "auroc": 0.5934,
+        "auprc": 0.4438,
+        "brier": 0.2444,
+        "ece": 0.0753,
+        "q_mondrian_0": 0.605348,
+        "q_mondrian_1": 0.710828
+      },
+      "test_holdout": {
+        "auroc": 0.6105,
+        "auroc_ci95_strat": [
+          0.5057,
+          0.7106
+        ],
+        "auroc_ci95_cluster": [
+          0.4218,
+          0.7687
+        ],
+        "auprc": 0.5572,
+        "f1_cal": 0.557,
+        "f1_at_050": 0.254,
+        "mcc_cal": 0.0648,
+        "mcc_at_050": 0.2031,
+        "acc_cal": 0.4615,
+        "brier": 0.2304,
+        "ece": 0.0466,
+        "logit_length_r2": 0.0146,
+        "vs_M8_paired": {
+          "delta_auroc": -0.1361,
+          "delta_auroc_ci95_strat": [
+            -0.2394,
+            -0.0251
+          ],
+          "delta_auroc_p_strat": 0.012,
+          "delta_auroc_ci95_cluster": [
+            -0.2977,
+            0.008
+          ],
+          "delta_auroc_p_cluster": 0.074,
+          "delta_f1": -0.0757,
+          "delta_f1_ci95_strat": [
+            -0.1796,
+            0.0316
+          ],
+          "delta_f1_p_strat": 0.149,
+          "delta_f1_ci95_cluster": [
+            -0.2087,
+            0.0619
+          ],
+          "delta_f1_p_cluster": 0.291
+        },
+        "vs_M9_paired": {
+          "delta_auroc": -0.1497,
+          "delta_auroc_ci95_strat": [
+            -0.2528,
+            -0.0414
+          ],
+          "delta_auroc_p_strat": 0.003,
+          "delta_auroc_ci95_cluster": [
+            -0.3152,
+            0.0029
+          ],
+          "delta_auroc_p_cluster": 0.056,
+          "delta_f1": -0.1097,
+          "delta_f1_ci95_strat": [
+            -0.2113,
+            -0.0055
+          ],
+          "delta_f1_p_strat": 0.037,
+          "delta_f1_ci95_cluster": [
+            -0.2581,
+            0.0426
+          ],
+          "delta_f1_p_cluster": 0.156
+        },
+        "subgroups": {
+          "ultra_strict_hom_lt40_n": 79,
+          "ultra_strict_hom_lt40_pos": 30,
+          "ultra_strict_hom_lt40_auroc": 0.5633,
+          "ultra_strict_hom_lt40_f1": 0.5053,
+          "neutral_acidic_pos_n": 30,
+          "neutral_acidic_pos_recall": 0.7667,
+          "cys2_n": 11,
+          "cys2_pos": 5,
+          "cys2_auroc": 0.7,
+          "hard_neg_n": 18,
+          "hard_neg_spec_cal": 0.0556
+        },
+        "split_conformal": {
+          "quantile_convention": "np.quantile(..., k/n, method='higher') [conservative +1 rank when k<n, matching locked M9]",
+          "marginal_coverage": 0.9,
+          "mondrian_overall_coverage": 0.9462,
+          "mondrian_pos_coverage": 0.8846,
+          "mondrian_neg_coverage": 0.9872,
+          "conformal_undercoverage_note": "Any empirical marginal or Mondrian (overall/class-conditional) coverage <0.90 reflects finite-sample distribution shift across unseen <50% ID scaffolds.",
+          "mondrian_singleton_frac": 0.1154,
+          "mondrian_singleton_n": 15,
+          "mondrian_singleton_f1": 0.2222,
+          "mondrian_singleton_precision": 0.5,
+          "mondrian_singleton_acc": 0.5333
+        }
+      }
+    },
+    "C1b_Control_Bio44_Chem18_Only": {
+      "train_cv_oof": {
+        "auroc": 0.7965,
+        "auprc": 0.7151,
+        "f1_cal": 0.6977,
+        "mcc_cal": 0.453,
+        "brier": 0.1783,
+        "ece": 0.0722,
+        "th_cal": 0.3
+      },
+      "val_cal": {
+        "auroc": 0.8223,
+        "auprc": 0.8233,
+        "brier": 0.1678,
+        "ece": 0.1525,
+        "q_mondrian_0": 0.5682,
+        "q_mondrian_1": 0.861403
+      },
+      "test_holdout": {
+        "auroc": 0.7495,
+        "auroc_ci95_strat": [
+          0.66,
+          0.8393
+        ],
+        "auroc_ci95_cluster": [
+          0.5874,
+          0.8703
+        ],
+        "auprc": 0.6629,
+        "f1_cal": 0.6612,
+        "f1_at_050": 0.6737,
+        "mcc_cal": 0.3901,
+        "mcc_at_050": 0.4939,
+        "acc_cal": 0.6846,
+        "brier": 0.1937,
+        "ece": 0.1096,
+        "logit_length_r2": 0.0138,
+        "vs_M8_paired": {
+          "delta_auroc": 0.003,
+          "delta_auroc_ci95_strat": [
+            -0.037,
+            0.0451
+          ],
+          "delta_auroc_p_strat": 0.916,
+          "delta_auroc_ci95_cluster": [
+            -0.0548,
+            0.0527
+          ],
+          "delta_auroc_p_cluster": 0.938,
+          "delta_f1": 0.0285,
+          "delta_f1_ci95_strat": [
+            -0.0534,
+            0.1141
+          ],
+          "delta_f1_p_strat": 0.517,
+          "delta_f1_ci95_cluster": [
+            -0.0779,
+            0.1362
+          ],
+          "delta_f1_p_cluster": 0.621
+        },
+        "vs_M9_paired": {
+          "delta_auroc": -0.0106,
+          "delta_auroc_ci95_strat": [
+            -0.0466,
+            0.0259
+          ],
+          "delta_auroc_p_strat": 0.593,
+          "delta_auroc_ci95_cluster": [
+            -0.0614,
+            0.0339
+          ],
+          "delta_auroc_p_cluster": 0.649,
+          "delta_f1": -0.0055,
+          "delta_f1_ci95_strat": [
+            -0.0816,
+            0.0803
+          ],
+          "delta_f1_p_strat": 0.84,
+          "delta_f1_ci95_cluster": [
+            -0.116,
+            0.1049
+          ],
+          "delta_f1_p_cluster": 0.919
+        },
+        "subgroups": {
+          "ultra_strict_hom_lt40_n": 79,
+          "ultra_strict_hom_lt40_pos": 30,
+          "ultra_strict_hom_lt40_auroc": 0.7143,
+          "ultra_strict_hom_lt40_f1": 0.6479,
+          "neutral_acidic_pos_n": 30,
+          "neutral_acidic_pos_recall": 0.6,
+          "cys2_n": 11,
+          "cys2_pos": 5,
+          "cys2_auroc": 1.0,
+          "hard_neg_n": 18,
+          "hard_neg_spec_cal": 0.2778
+        },
+        "split_conformal": {
+          "quantile_convention": "np.quantile(..., k/n, method='higher') [conservative +1 rank when k<n, matching locked M9]",
+          "marginal_coverage": 0.8846,
+          "mondrian_overall_coverage": 0.9077,
+          "mondrian_pos_coverage": 0.9231,
+          "mondrian_neg_coverage": 0.8974,
+          "conformal_undercoverage_note": "Any empirical marginal or Mondrian (overall/class-conditional) coverage <0.90 reflects finite-sample distribution shift across unseen <50% ID scaffolds.",
+          "mondrian_singleton_frac": 0.4308,
+          "mondrian_singleton_n": 56,
+          "mondrian_singleton_f1": 0.8125,
+          "mondrian_singleton_precision": 0.7647,
+          "mondrian_singleton_acc": 0.7857
+        }
+      }
+    },
+    "C1b_CycPept_Transfer_BioChem": {
+      "train_cv_oof": {
+        "auroc": 0.7831,
+        "auprc": 0.6958,
+        "f1_cal": 0.6831,
+        "mcc_cal": 0.429,
+        "brier": 0.184,
+        "ece": 0.0265,
+        "th_cal": 0.335
+      },
+      "val_cal": {
+        "auroc": 0.8082,
+        "auprc": 0.7698,
+        "brier": 0.1736,
+        "ece": 0.0581,
+        "q_mondrian_0": 0.552665,
+        "q_mondrian_1": 0.863701
+      },
+      "test_holdout": {
+        "auroc": 0.7641,
+        "auroc_ci95_strat": [
+          0.6743,
+          0.8501
+        ],
+        "auroc_ci95_cluster": [
+          0.5882,
+          0.8895
+        ],
+        "auprc": 0.6805,
+        "f1_cal": 0.6847,
+        "f1_at_050": 0.6593,
+        "mcc_cal": 0.4542,
+        "mcc_at_050": 0.4934,
+        "acc_cal": 0.7308,
+        "brier": 0.1867,
+        "ece": 0.1071,
+        "logit_length_r2": 0.0056,
+        "vs_M8_paired": {
+          "delta_auroc": 0.0175,
+          "delta_auroc_ci95_strat": [
+            -0.0259,
+            0.0643
+          ],
+          "delta_auroc_p_strat": 0.456,
+          "delta_auroc_ci95_cluster": [
+            -0.0393,
+            0.0689
+          ],
+          "delta_auroc_p_cluster": 0.549,
+          "delta_f1": 0.052,
+          "delta_f1_ci95_strat": [
+            -0.0186,
+            0.1319
+          ],
+          "delta_f1_p_strat": 0.188,
+          "delta_f1_ci95_cluster": [
+            -0.0375,
+            0.1354
+          ],
+          "delta_f1_p_cluster": 0.254
+        },
+        "vs_M9_paired": {
+          "delta_auroc": 0.0039,
+          "delta_auroc_ci95_strat": [
+            -0.0328,
+            0.0422
+          ],
+          "delta_auroc_p_strat": 0.851,
+          "delta_auroc_ci95_cluster": [
+            -0.0476,
+            0.0492
+          ],
+          "delta_auroc_p_cluster": 0.852,
+          "delta_f1": 0.018,
+          "delta_f1_ci95_strat": [
+            -0.0496,
+            0.0905
+          ],
+          "delta_f1_p_strat": 0.69,
+          "delta_f1_ci95_cluster": [
+            -0.074,
+            0.1061
+          ],
+          "delta_f1_p_cluster": 0.725
+        },
+        "subgroups": {
+          "ultra_strict_hom_lt40_n": 79,
+          "ultra_strict_hom_lt40_pos": 30,
+          "ultra_strict_hom_lt40_auroc": 0.7381,
+          "ultra_strict_hom_lt40_f1": 0.6774,
+          "neutral_acidic_pos_n": 30,
+          "neutral_acidic_pos_recall": 0.5667,
+          "cys2_n": 11,
+          "cys2_pos": 5,
+          "cys2_auroc": 1.0,
+          "hard_neg_n": 18,
+          "hard_neg_spec_cal": 0.3889
+        },
+        "split_conformal": {
+          "quantile_convention": "np.quantile(..., k/n, method='higher') [conservative +1 rank when k<n, matching locked M9]",
+          "marginal_coverage": 0.8846,
+          "mondrian_overall_coverage": 0.9154,
+          "mondrian_pos_coverage": 0.9231,
+          "mondrian_neg_coverage": 0.9103,
+          "conformal_undercoverage_note": "Any empirical marginal or Mondrian (overall/class-conditional) coverage <0.90 reflects finite-sample distribution shift across unseen <50% ID scaffolds.",
+          "mondrian_singleton_frac": 0.4231,
+          "mondrian_singleton_n": 55,
+          "mondrian_singleton_f1": 0.8197,
+          "mondrian_singleton_precision": 0.7812,
+          "mondrian_singleton_acc": 0.8
+        }
+      }
+    },
+    "C2a_APD3_LyticContrast_Filter": {
+      "train_cv_oof": {
+        "auroc": 0.7533,
+        "auprc": 0.7007,
+        "f1_cal": 0.6512,
+        "mcc_cal": 0.3549,
+        "brier": 0.1941,
+        "ece": 0.0531,
+        "th_cal": 0.34
+      },
+      "val_cal": {
+        "auroc": 0.7762,
+        "auprc": 0.6632,
+        "brier": 0.1925,
+        "ece": 0.1574,
+        "q_mondrian_0": 0.674341,
+        "q_mondrian_1": 0.774297
+      },
+      "test_holdout": {
+        "auroc": 0.6704,
+        "auroc_ci95_strat": [
+          0.5702,
+          0.7705
+        ],
+        "auroc_ci95_cluster": [
+          0.5213,
+          0.796
+        ],
+        "auprc": 0.567,
+        "f1_cal": 0.5954,
+        "f1_at_050": 0.4471,
+        "mcc_cal": 0.238,
+        "mcc_at_050": 0.2093,
+        "acc_cal": 0.5923,
+        "brier": 0.2215,
+        "ece": 0.0686,
+        "logit_length_r2": 0.0245,
+        "vs_M8_paired": {
+          "delta_auroc": -0.0762,
+          "delta_auroc_ci95_strat": [
+            -0.1573,
+            0.0003
+          ],
+          "delta_auroc_p_strat": 0.052,
+          "delta_auroc_ci95_cluster": [
+            -0.1843,
+            0.0319
+          ],
+          "delta_auroc_p_cluster": 0.166,
+          "delta_f1": -0.0372,
+          "delta_f1_ci95_strat": [
+            -0.1337,
+            0.0657
+          ],
+          "delta_f1_p_strat": 0.448,
+          "delta_f1_ci95_cluster": [
+            -0.1778,
+            0.0981
+          ],
+          "delta_f1_p_cluster": 0.622
+        },
+        "vs_M9_paired": {
+          "delta_auroc": -0.0897,
+          "delta_auroc_ci95_strat": [
+            -0.1674,
+            -0.0148
+          ],
+          "delta_auroc_p_strat": 0.011,
+          "delta_auroc_ci95_cluster": [
+            -0.2018,
+            0.0177
+          ],
+          "delta_auroc_p_cluster": 0.106,
+          "delta_f1": -0.0712,
+          "delta_f1_ci95_strat": [
+            -0.1726,
+            0.0322
+          ],
+          "delta_f1_p_strat": 0.168,
+          "delta_f1_ci95_cluster": [
+            -0.2169,
+            0.0727
+          ],
+          "delta_f1_p_cluster": 0.36
+        },
+        "subgroups": {
+          "ultra_strict_hom_lt40_n": 79,
+          "ultra_strict_hom_lt40_pos": 30,
+          "ultra_strict_hom_lt40_auroc": 0.5871,
+          "ultra_strict_hom_lt40_f1": 0.5205,
+          "neutral_acidic_pos_n": 30,
+          "neutral_acidic_pos_recall": 0.7,
+          "cys2_n": 11,
+          "cys2_pos": 5,
+          "cys2_auroc": 0.9,
+          "hard_neg_n": 18,
+          "hard_neg_spec_cal": 0.6111
+        },
+        "split_conformal": {
+          "quantile_convention": "np.quantile(..., k/n, method='higher') [conservative +1 rank when k<n, matching locked M9]",
+          "marginal_coverage": 0.9,
+          "mondrian_overall_coverage": 0.9538,
+          "mondrian_pos_coverage": 0.9231,
+          "mondrian_neg_coverage": 0.9744,
+          "conformal_undercoverage_note": "Any empirical marginal or Mondrian (overall/class-conditional) coverage <0.90 reflects finite-sample distribution shift across unseen <50% ID scaffolds.",
+          "mondrian_singleton_frac": 0.1923,
+          "mondrian_singleton_n": 25,
+          "mondrian_singleton_f1": 0.5,
+          "mondrian_singleton_precision": 0.6,
+          "mondrian_singleton_acc": 0.76
+        }
+      }
+    },
+    "C2b_ESM2_MultiStation_SoftAPD3": {
+      "train_cv_oof": {
+        "auroc": 0.834,
+        "auprc": 0.7948,
+        "f1_cal": 0.7177,
+        "mcc_cal": 0.5036,
+        "brier": 0.1587,
+        "ece": 0.0312,
+        "th_cal": 0.365
+      },
+      "val_cal": {
+        "auroc": 0.8363,
+        "auprc": 0.7707,
+        "brier": 0.1635,
+        "ece": 0.0781,
+        "q_mondrian_0": 0.667076,
+        "q_mondrian_1": 0.801388
+      },
+      "test_holdout": {
+        "auroc": 0.7539,
+        "auroc_ci95_strat": [
+          0.6647,
+          0.8412
+        ],
+        "auroc_ci95_cluster": [
+          0.596,
+          0.8844
+        ],
+        "auprc": 0.7131,
+        "f1_cal": 0.6408,
+        "f1_at_050": 0.6279,
+        "mcc_cal": 0.4052,
+        "mcc_at_050": 0.4788,
+        "acc_cal": 0.7154,
+        "brier": 0.1879,
+        "ece": 0.0914,
+        "logit_length_r2": 0.0021,
+        "vs_M8_paired": {
+          "delta_auroc": 0.0074,
+          "delta_auroc_ci95_strat": [
+            -0.0244,
+            0.039
+          ],
+          "delta_auroc_p_strat": 0.639,
+          "delta_auroc_ci95_cluster": [
+            -0.0289,
+            0.047
+          ],
+          "delta_auroc_p_cluster": 0.705,
+          "delta_f1": 0.0081,
+          "delta_f1_ci95_strat": [
+            -0.0445,
+            0.0605
+          ],
+          "delta_f1_p_strat": 0.79,
+          "delta_f1_ci95_cluster": [
+            -0.0417,
+            0.0659
+          ],
+          "delta_f1_p_cluster": 0.822
+        },
+        "vs_M9_paired": {
+          "delta_auroc": -0.0062,
+          "delta_auroc_ci95_strat": [
+            -0.0323,
+            0.0175
+          ],
+          "delta_auroc_p_strat": 0.636,
+          "delta_auroc_ci95_cluster": [
+            -0.0324,
+            0.0218
+          ],
+          "delta_auroc_p_cluster": 0.707,
+          "delta_f1": -0.0259,
+          "delta_f1_ci95_strat": [
+            -0.073,
+            0.0204
+          ],
+          "delta_f1_p_strat": 0.285,
+          "delta_f1_ci95_cluster": [
+            -0.0738,
+            0.0284
+          ],
+          "delta_f1_p_cluster": 0.313
+        },
+        "subgroups": {
+          "ultra_strict_hom_lt40_n": 79,
+          "ultra_strict_hom_lt40_pos": 30,
+          "ultra_strict_hom_lt40_auroc": 0.6973,
+          "ultra_strict_hom_lt40_f1": 0.5806,
+          "neutral_acidic_pos_n": 30,
+          "neutral_acidic_pos_recall": 0.4667,
+          "cys2_n": 11,
+          "cys2_pos": 5,
+          "cys2_auroc": 1.0,
+          "hard_neg_n": 18,
+          "hard_neg_spec_cal": 0.6111
+        },
+        "split_conformal": {
+          "quantile_convention": "np.quantile(..., k/n, method='higher') [conservative +1 rank when k<n, matching locked M9]",
+          "marginal_coverage": 0.8462,
+          "mondrian_overall_coverage": 0.9154,
+          "mondrian_pos_coverage": 0.8462,
+          "mondrian_neg_coverage": 0.9615,
+          "conformal_undercoverage_note": "Any empirical marginal or Mondrian (overall/class-conditional) coverage <0.90 reflects finite-sample distribution shift across unseen <50% ID scaffolds.",
+          "mondrian_singleton_frac": 0.4692,
+          "mondrian_singleton_n": 61,
+          "mondrian_singleton_f1": 0.766,
+          "mondrian_singleton_precision": 0.8571,
+          "mondrian_singleton_acc": 0.8197
+        }
+      }
+    },
+    "C3_DualTransfer_Only": {
+      "train_cv_oof": {
+        "auroc": 0.8231,
+        "auprc": 0.7806,
+        "f1_cal": 0.7045,
+        "mcc_cal": 0.4703,
+        "brier": 0.1626,
+        "ece": 0.0475,
+        "th_cal": 0.285
+      },
+      "val_cal": {
+        "auroc": 0.8453,
+        "auprc": 0.7961,
+        "brier": 0.1714,
+        "ece": 0.0821,
+        "q_mondrian_0": 0.541929,
+        "q_mondrian_1": 0.81233
+      },
+      "test_holdout": {
+        "auroc": 0.766,
+        "auroc_ci95_strat": [
+          0.677,
+          0.8533
+        ],
+        "auroc_ci95_cluster": [
+          0.5978,
+          0.8954
+        ],
+        "auprc": 0.7279,
+        "f1_cal": 0.6724,
+        "f1_at_050": 0.6173,
+        "mcc_cal": 0.4209,
+        "mcc_at_050": 0.5054,
+        "acc_cal": 0.7077,
+        "brier": 0.1905,
+        "ece": 0.0931,
+        "logit_length_r2": 0.0001,
+        "vs_M8_paired": {
+          "delta_auroc": 0.0195,
+          "delta_auroc_ci95_strat": [
+            -0.0106,
+            0.0491
+          ],
+          "delta_auroc_p_strat": 0.212,
+          "delta_auroc_ci95_cluster": [
+            -0.0172,
+            0.0544
+          ],
+          "delta_auroc_p_cluster": 0.293,
+          "delta_f1": 0.0398,
+          "delta_f1_ci95_strat": [
+            -0.037,
+            0.1193
+          ],
+          "delta_f1_p_strat": 0.297,
+          "delta_f1_ci95_cluster": [
+            -0.0515,
+            0.1288
+          ],
+          "delta_f1_p_cluster": 0.416
+        },
+        "vs_M9_paired": {
+          "delta_auroc": 0.0059,
+          "delta_auroc_ci95_strat": [
+            -0.0153,
+            0.0261
+          ],
+          "delta_auroc_p_strat": 0.579,
+          "delta_auroc_ci95_cluster": [
+            -0.0188,
+            0.0294
+          ],
+          "delta_auroc_p_cluster": 0.664,
+          "delta_f1": 0.0057,
+          "delta_f1_ci95_strat": [
+            -0.0656,
+            0.0807
+          ],
+          "delta_f1_p_strat": 0.932,
+          "delta_f1_ci95_cluster": [
+            -0.0936,
+            0.1037
+          ],
+          "delta_f1_p_cluster": 0.914
+        },
+        "subgroups": {
+          "ultra_strict_hom_lt40_n": 79,
+          "ultra_strict_hom_lt40_pos": 30,
+          "ultra_strict_hom_lt40_auroc": 0.717,
+          "ultra_strict_hom_lt40_f1": 0.6176,
+          "neutral_acidic_pos_n": 30,
+          "neutral_acidic_pos_recall": 0.6,
+          "cys2_n": 11,
+          "cys2_pos": 5,
+          "cys2_auroc": 1.0,
+          "hard_neg_n": 18,
+          "hard_neg_spec_cal": 0.5
+        },
+        "split_conformal": {
+          "quantile_convention": "np.quantile(..., k/n, method='higher') [conservative +1 rank when k<n, matching locked M9]",
+          "marginal_coverage": 0.8923,
+          "mondrian_overall_coverage": 0.9231,
+          "mondrian_pos_coverage": 0.8654,
+          "mondrian_neg_coverage": 0.9615,
+          "conformal_undercoverage_note": "Any empirical marginal or Mondrian (overall/class-conditional) coverage <0.90 reflects finite-sample distribution shift across unseen <50% ID scaffolds.",
+          "mondrian_singleton_frac": 0.4538,
+          "mondrian_singleton_n": 59,
+          "mondrian_singleton_f1": 0.8,
+          "mondrian_singleton_precision": 0.8696,
+          "mondrian_singleton_acc": 0.8305
+        }
+      }
+    },
+    "M12a_OptionC_Additive_GrandStack": {
+      "train_cv_oof": {
+        "auroc": 0.8307,
+        "auprc": 0.7954,
+        "f1_cal": 0.714,
+        "mcc_cal": 0.4933,
+        "brier": 0.1583,
+        "ece": 0.0466,
+        "th_cal": 0.315
+      },
+      "val_cal": {
+        "auroc": 0.8504,
+        "auprc": 0.8038,
+        "brier": 0.1655,
+        "ece": 0.0996,
+        "q_mondrian_0": 0.578269,
+        "q_mondrian_1": 0.819375
+      },
+      "test_holdout": {
+        "auroc": 0.7655,
+        "auroc_ci95_strat": [
+          0.6773,
+          0.8516
+        ],
+        "auroc_ci95_cluster": [
+          0.6037,
+          0.8942
+        ],
+        "auprc": 0.7068,
+        "f1_cal": 0.6476,
+        "f1_at_050": 0.6098,
+        "mcc_cal": 0.409,
+        "mcc_at_050": 0.4845,
+        "acc_cal": 0.7154,
+        "brier": 0.1896,
+        "ece": 0.0845,
+        "logit_length_r2": 0.0,
+        "vs_M8_paired": {
+          "delta_auroc": 0.019,
+          "delta_auroc_ci95_strat": [
+            -0.0025,
+            0.0412
+          ],
+          "delta_auroc_p_strat": 0.098,
+          "delta_auroc_ci95_cluster": [
+            -0.0061,
+            0.0467
+          ],
+          "delta_auroc_p_cluster": 0.142,
+          "delta_f1": 0.015,
+          "delta_f1_ci95_strat": [
+            -0.0366,
+            0.0709
+          ],
+          "delta_f1_p_strat": 0.624,
+          "delta_f1_ci95_cluster": [
+            -0.0378,
+            0.0803
+          ],
+          "delta_f1_p_cluster": 0.641
+        },
+        "vs_M9_paired": {
+          "delta_auroc": 0.0054,
+          "delta_auroc_ci95_strat": [
+            -0.0037,
+            0.0145
+          ],
+          "delta_auroc_p_strat": 0.23,
+          "delta_auroc_ci95_cluster": [
+            -0.0035,
+            0.0166
+          ],
+          "delta_auroc_p_cluster": 0.267,
+          "delta_f1": -0.019,
+          "delta_f1_ci95_strat": [
+            -0.0673,
+            0.0284
+          ],
+          "delta_f1_p_strat": 0.422,
+          "delta_f1_ci95_cluster": [
+            -0.0716,
+            0.0427
+          ],
+          "delta_f1_p_cluster": 0.502
+        },
+        "subgroups": {
+          "ultra_strict_hom_lt40_n": 79,
+          "ultra_strict_hom_lt40_pos": 30,
+          "ultra_strict_hom_lt40_auroc": 0.7197,
+          "ultra_strict_hom_lt40_f1": 0.5902,
+          "neutral_acidic_pos_n": 30,
+          "neutral_acidic_pos_recall": 0.5,
+          "cys2_n": 11,
+          "cys2_pos": 5,
+          "cys2_auroc": 1.0,
+          "hard_neg_n": 18,
+          "hard_neg_spec_cal": 0.5
+        },
+        "split_conformal": {
+          "quantile_convention": "np.quantile(..., k/n, method='higher') [conservative +1 rank when k<n, matching locked M9]",
+          "marginal_coverage": 0.8308,
+          "mondrian_overall_coverage": 0.9231,
+          "mondrian_pos_coverage": 0.8654,
+          "mondrian_neg_coverage": 0.9615,
+          "conformal_undercoverage_note": "Any empirical marginal or Mondrian (overall/class-conditional) coverage <0.90 reflects finite-sample distribution shift across unseen <50% ID scaffolds.",
+          "mondrian_singleton_frac": 0.4769,
+          "mondrian_singleton_n": 62,
+          "mondrian_singleton_f1": 0.8,
+          "mondrian_singleton_precision": 0.8696,
+          "mondrian_singleton_acc": 0.8387
+        }
+      }
+    },
+    "M12b_OptionC_Replaced_GrandStack": {
+      "train_cv_oof": {
+        "auroc": 0.8306,
+        "auprc": 0.7953,
+        "f1_cal": 0.7146,
+        "mcc_cal": 0.4961,
+        "brier": 0.1579,
+        "ece": 0.0496,
+        "th_cal": 0.325
+      },
+      "val_cal": {
+        "auroc": 0.8517,
+        "auprc": 0.8098,
+        "brier": 0.163,
+        "ece": 0.1446,
+        "q_mondrian_0": 0.59536,
+        "q_mondrian_1": 0.82188
+      },
+      "test_holdout": {
+        "auroc": 0.7628,
+        "auroc_ci95_strat": [
+          0.6728,
+          0.8501
+        ],
+        "auroc_ci95_cluster": [
+          0.5994,
+          0.8882
+        ],
+        "auprc": 0.6908,
+        "f1_cal": 0.6346,
+        "f1_at_050": 0.5952,
+        "mcc_cal": 0.391,
+        "mcc_at_050": 0.4447,
+        "acc_cal": 0.7077,
+        "brier": 0.1906,
+        "ece": 0.0939,
+        "logit_length_r2": 0.0011,
+        "vs_M8_paired": {
+          "delta_auroc": 0.0163,
+          "delta_auroc_ci95_strat": [
+            -0.0079,
+            0.0412
+          ],
+          "delta_auroc_p_strat": 0.213,
+          "delta_auroc_ci95_cluster": [
+            -0.0126,
+            0.0448
+          ],
+          "delta_auroc_p_cluster": 0.291,
+          "delta_f1": 0.002,
+          "delta_f1_ci95_strat": [
+            -0.0436,
+            0.0504
+          ],
+          "delta_f1_p_strat": 0.991,
+          "delta_f1_ci95_cluster": [
+            -0.0428,
+            0.0381
+          ],
+          "delta_f1_p_cluster": 0.973
+        },
+        "vs_M9_paired": {
+          "delta_auroc": 0.0027,
+          "delta_auroc_ci95_strat": [
+            -0.0113,
+            0.0158
+          ],
+          "delta_auroc_p_strat": 0.728,
+          "delta_auroc_ci95_cluster": [
+            -0.0148,
+            0.0217
+          ],
+          "delta_auroc_p_cluster": 0.833,
+          "delta_f1": -0.0321,
+          "delta_f1_ci95_strat": [
+            -0.0729,
+            0.0112
+          ],
+          "delta_f1_p_strat": 0.13,
+          "delta_f1_ci95_cluster": [
+            -0.0778,
+            -0.0002
+          ],
+          "delta_f1_p_cluster": 0.05
+        },
+        "subgroups": {
+          "ultra_strict_hom_lt40_n": 79,
+          "ultra_strict_hom_lt40_pos": 30,
+          "ultra_strict_hom_lt40_auroc": 0.7116,
+          "ultra_strict_hom_lt40_f1": 0.6,
+          "neutral_acidic_pos_n": 30,
+          "neutral_acidic_pos_recall": 0.4667,
+          "cys2_n": 11,
+          "cys2_pos": 5,
+          "cys2_auroc": 1.0,
+          "hard_neg_n": 18,
+          "hard_neg_spec_cal": 0.5
+        },
+        "split_conformal": {
+          "quantile_convention": "np.quantile(..., k/n, method='higher') [conservative +1 rank when k<n, matching locked M9]",
+          "marginal_coverage": 0.8615,
+          "mondrian_overall_coverage": 0.9231,
+          "mondrian_pos_coverage": 0.8654,
+          "mondrian_neg_coverage": 0.9615,
+          "conformal_undercoverage_note": "Any empirical marginal or Mondrian (overall/class-conditional) coverage <0.90 reflects finite-sample distribution shift across unseen <50% ID scaffolds.",
+          "mondrian_singleton_frac": 0.4538,
+          "mondrian_singleton_n": 59,
+          "mondrian_singleton_f1": 0.7826,
+          "mondrian_singleton_precision": 0.8571,
+          "mondrian_singleton_acc": 0.8305
+        }
+      }
+    },
+    "M12c_OptionC_TriPLM_DualTransfer": {
+      "train_cv_oof": {
+        "auroc": 0.8336,
+        "auprc": 0.7954,
+        "f1_cal": 0.7157,
+        "mcc_cal": 0.4939,
+        "brier": 0.1572,
+        "ece": 0.0402,
+        "th_cal": 0.305
+      },
+      "val_cal": {
+        "auroc": 0.8478,
+        "auprc": 0.8018,
+        "brier": 0.162,
+        "ece": 0.0888,
+        "q_mondrian_0": 0.529074,
+        "q_mondrian_1": 0.817355
+      },
+      "test_holdout": {
+        "auroc": 0.7673,
+        "auroc_ci95_strat": [
+          0.679,
+          0.8533
+        ],
+        "auroc_ci95_cluster": [
+          0.604,
+          0.8902
+        ],
+        "auprc": 0.7095,
+        "f1_cal": 0.6549,
+        "f1_at_050": 0.6437,
+        "mcc_cal": 0.3964,
+        "mcc_at_050": 0.4956,
+        "acc_cal": 0.7,
+        "brier": 0.1877,
+        "ece": 0.0869,
+        "logit_length_r2": 0.001,
+        "vs_M8_paired": {
+          "delta_auroc": 0.0207,
+          "delta_auroc_ci95_strat": [
+            -0.0044,
+            0.0468
+          ],
+          "delta_auroc_p_strat": 0.111,
+          "delta_auroc_ci95_cluster": [
+            -0.0105,
+            0.0521
+          ],
+          "delta_auroc_p_cluster": 0.21,
+          "delta_f1": 0.0222,
+          "delta_f1_ci95_strat": [
+            -0.046,
+            0.0924
+          ],
+          "delta_f1_p_strat": 0.546,
+          "delta_f1_ci95_cluster": [
+            -0.0515,
+            0.093
+          ],
+          "delta_f1_p_cluster": 0.541
+        },
+        "vs_M9_paired": {
+          "delta_auroc": 0.0071,
+          "delta_auroc_ci95_strat": [
+            -0.0081,
+            0.0219
+          ],
+          "delta_auroc_p_strat": 0.332,
+          "delta_auroc_ci95_cluster": [
+            -0.0111,
+            0.0257
+          ],
+          "delta_auroc_p_cluster": 0.51,
+          "delta_f1": -0.0118,
+          "delta_f1_ci95_strat": [
+            -0.0733,
+            0.0521
+          ],
+          "delta_f1_p_strat": 0.658,
+          "delta_f1_ci95_cluster": [
+            -0.0927,
+            0.0641
+          ],
+          "delta_f1_p_cluster": 0.787
+        },
+        "subgroups": {
+          "ultra_strict_hom_lt40_n": 79,
+          "ultra_strict_hom_lt40_pos": 30,
+          "ultra_strict_hom_lt40_auroc": 0.719,
+          "ultra_strict_hom_lt40_f1": 0.6154,
+          "neutral_acidic_pos_n": 30,
+          "neutral_acidic_pos_recall": 0.5667,
+          "cys2_n": 11,
+          "cys2_pos": 5,
+          "cys2_auroc": 1.0,
+          "hard_neg_n": 18,
+          "hard_neg_spec_cal": 0.4444
+        },
+        "split_conformal": {
+          "quantile_convention": "np.quantile(..., k/n, method='higher') [conservative +1 rank when k<n, matching locked M9]",
+          "marginal_coverage": 0.8231,
+          "mondrian_overall_coverage": 0.8923,
+          "mondrian_pos_coverage": 0.8654,
+          "mondrian_neg_coverage": 0.9103,
+          "conformal_undercoverage_note": "Any empirical marginal or Mondrian (overall/class-conditional) coverage <0.90 reflects finite-sample distribution shift across unseen <50% ID scaffolds.",
+          "mondrian_singleton_frac": 0.5462,
+          "mondrian_singleton_n": 71,
+          "mondrian_singleton_f1": 0.7812,
+          "mondrian_singleton_precision": 0.7812,
+          "mondrian_singleton_acc": 0.8028
+        }
+      }
+    }
+  }
+}

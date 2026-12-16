@@ -1,0 +1,9 @@
+display_name,feature,category,champion_layer,best_single_switch,n_within_layer_switches,n_within_layer_ge_020,single_own_r_oof,bundled_own_r_oof,delta_own_r_oof,single_own_r_test,bundled_own_r_test,single_bbb_auroc_oof,bundled_bbb_auroc_oof,delta_bbb_auroc_oof,bundled_bbb_auroc_test
+Acidic D/E (-COOH),RDKit_Carboxyl_per_Res,RDKit Chem18,L26,L26 #3240,36,36,0.8126,0.5033,-0.3093,0.8314,0.9131,0.6159,0.7217,0.1058,0.6488
+2-Cys Disulfide (-SH),RDKit_Thiol_per_Res,RDKit Chem18,L15,L15 #1748,27,27,0.7692,0.7854,0.0162,0.8095,0.8669,0.484,0.5895,0.1054,0.7041
+Arg Guanidinium,RDKit_Guanidinium_per_Res,RDKit Chem18,L6,L6 #3221,36,36,0.36,0.8857,0.5257,0.3776,0.5444,0.6441,0.6782,0.0341,0.6763
+Aromatic Rings / HA,RDKit_AromRings_per_HeavyAtom,RDKit Chem18,L28,L28 #2329,20,20,0.6325,0.7371,0.1047,0.665,0.8062,0.6212,0.6419,0.0208,0.6622
+Molecular Weight (kDa),RDKit_MolWt_kDa_Ext,RDKit Chem18,L19,L19 #2655,86,86,0.6186,0.8903,0.2717,0.7205,0.9465,0.4999,0.5935,0.0936,0.7626
+TPSA (Polar Area),RDKit_TPSA_div100_Ext,RDKit Chem18,L14,L14 #1144,72,72,0.5335,0.8957,0.3623,0.6667,0.8993,0.5003,0.6183,0.118,0.6302
+H-Bond Donors / HA,RDKit_HBD_per_HeavyAtom,RDKit Chem18,L4,L4 #2844,69,69,0.3143,0.8611,0.5468,0.0946,0.8639,0.6391,0.7178,0.0787,0.6223
+LogP (Lipophilicity),RDKit_LogP_per_HeavyAtom,RDKit Chem18,L27,L27 #2073,36,36,0.4336,0.78,0.3464,0.4669,0.8055,0.6304,0.6134,-0.017,0.6612

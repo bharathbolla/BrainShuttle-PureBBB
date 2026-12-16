@@ -1,0 +1,17 @@
+{
+  "verdict": "GATE_A_ALL_8_ASSERTIONS_PASS",
+  "checked_cross_split_pairs": 111569,
+  "max_cross_split_id_global": 0.4545,
+  "max_cross_split_id_sg": 0.7143,
+  "max_cross_split_retro_global": 0.5714,
+  "max_cross_split_retro_sg": 0.8,
+  "train_cv_abs_cliffs_delta_len": 0.03969,
+  "train_cv_nonlinear_length_cv_auroc": 0.4091,
+  "train_cv_abs_delta_m1": 3e-05,
+  "splits_n": {
+    "train_cv": 557,
+    "val_cal": 57,
+    "test_holdout": 130,
+    "test_crossdb": 0
+  }
+}

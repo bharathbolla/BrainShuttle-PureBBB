@@ -1,0 +1,67 @@
+{
+  "protocol_version": "2.2-ZERO_LEAKAGE_CERTIFIED",
+  "config_sha256": "11631ba1248bc8dc9f495d17eac728e6b19a609621f75e03d2906b2c0e13cd1b",
+  "splits": {
+    "train_cv": {
+      "file": "train_cv.csv",
+      "n_rows": 557,
+      "sha256": "31a86870760bff3b67e41ff631b7138a81ed42fdfa4fec367f86007e68f1cbb5"
+    },
+    "val_cal": {
+      "file": "val_cal.csv",
+      "n_rows": 57,
+      "sha256": "7d5242eced7a36b5807a88b1d8ec3b01ef840de9708faf7b40b20feec4bb20ac"
+    },
+    "test_holdout": {
+      "file": "test_holdout.csv",
+      "n_rows": 130,
+      "sha256": "c44c9a3d61671782d29b02f6bd94e33b31b4da127a59da4bcba70141a8d4bb34"
+    },
+    "test_crossdb": {
+      "file": "test_crossdb.csv",
+      "n_rows": 0,
+      "sha256": "4082a5380f773f5c208c7e6f6aa06c9144eceb5bbaa0513bc26959743a251432"
+    }
+  },
+  "quarantine_files": {
+    "track_modified.csv": {
+      "n_rows": 1335,
+      "sha256": "426af631c363befc6c2be036ff59b98a0c8aa825dbd3a192f98ae7286b4780f2"
+    },
+    "excluded_noncanonical_log.csv": {
+      "n_rows": 2855,
+      "sha256": "3ab296166f6e191981ef2400cbe791044d04a82a7f8d70377454864d61cd1943"
+    },
+    "label_conflict_quarantine.csv": {
+      "n_rows": 16,
+      "sha256": "ee61a8c0a16e4e003f30b0ab4a38f0a039ee8eea29ec9eac7d9a688d8f06c4e8"
+    },
+    "cross_tag_conflict_audit.csv": {
+      "n_rows": 1,
+      "sha256": "d5687ec025442c08a72de85ff187235a3773f52190f147aa0f9f7e25d12d7091"
+    },
+    "q_ext_filtered_negatives.csv": {
+      "n_rows": 1086,
+      "sha256": "3e47593d0455a1d525eba3c9f98d7558b29dfbfce60acd8c69527fc177be23cc"
+    },
+    "quarantined_bridge_sequences.csv": {
+      "n_rows": 4,
+      "sha256": "39cf2b084a50b9107069ce2d2db88c2924eed975eb4a058736c3693f36071444"
+    },
+    "legacy_n1b_sensitivity_track.csv": {
+      "n_rows": 4455,
+      "sha256": "76bf20decd35a3cde84d1279e8567474a03866cbd02562acb5f8b0a0ee9225c6"
+    },
+    "train_cv_ortholog_quarantine.csv": {
+      "n_rows": 3,
+      "sha256": "24085e7dc80ffa1140f18b5149fec06493ae9253ee75879c24e80a3f69359fdc"
+    },
+    "unused_tier_n2_pool.csv": {
+      "n_rows": 4936,
+      "sha256": "772136aafd483d5f7cea4128611a2c39258936d8de869a05aefe8ac87af81f39"
+    }
+  },
+  "tier_n1b_isolated_to_sensitivity_track": true,
+  "tier_n1b_raw_train_delta_m1": 0.06913,
+  "tier_n1b_raw_train_cliffs_delta_len": 0.28933
+}
