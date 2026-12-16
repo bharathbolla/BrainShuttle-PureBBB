@@ -312,7 +312,8 @@ def levenshtein_identity(s1: str, s2: str) -> float:
     return 1.0 - (prev[n] / max(m, n))
 
 
-def nearest_train_match(seq: str, train_seqs: list[str], train_labels: list[int]) -> tuple[float, str, int]:
+@st.cache_data(show_spinner=False)
+def nearest_train_match(seq: str, train_seqs: tuple[str, ...], train_labels: tuple[int, ...]) -> tuple[float, str, int]:
     best_id, best_seq, best_lbl = 0.0, "", 0
     for r, lbl in zip(train_seqs, train_labels):
         ub = min(len(seq), len(r)) / max(len(seq), len(r), 1)
@@ -703,9 +704,9 @@ def _fold_rdkit_inprocess(seq: str, close_disulfide: bool = True) -> str:
     if status != 0:
         AllChem.EmbedMolecule(mol, useRandomCoords=True, randomSeed=42)
     try:
-        AllChem.MMFFOptimizeMolecule(mol, maxIters=300)
+        AllChem.MMFFOptimizeMolecule(mol, maxIters=60)
     except Exception:
-        AllChem.UFFOptimizeMolecule(mol, maxIters=300)
+        AllChem.UFFOptimizeMolecule(mol, maxIters=60)
     return Chem.MolToPDBBlock(Chem.RemoveHs(mol))
 
 
@@ -738,7 +739,7 @@ def fetch_3d_pdb(seq: str, close_disulfide: bool = True) -> tuple[str, str]:
             "(_ := (rw.AddBond(sg[0], sg[1], Chem.BondType.SINGLE), Chem.SanitizeMol(rw)) if (close_ss and len(sg)>=2) else None); "
             "m = Chem.AddHs(rw.GetMol()); "
             "p = AllChem.ETKDGv3(); p.randomSeed = 42; p.useRandomCoords = True; "
-            "AllChem.EmbedMolecule(m, p); AllChem.MMFFOptimizeMolecule(m, maxIters=300); "
+            "AllChem.EmbedMolecule(m, p); AllChem.MMFFOptimizeMolecule(m, maxIters=60); "
             "print(Chem.MolToPDBBlock(Chem.RemoveHs(m)))"
         )
         try:
@@ -1029,7 +1030,7 @@ def main():
 
     edited_seq, mut_log, step_history = apply_peptide_edits(seq_clean, strip_de, add_cys, boost_rw, cap_lytic=cap_lytic, spps_clean=spps_polish)
     prob, contribs, summ, cset, cset_accent, gate, gate_accent = score_peptide(bundle, edited_seq)
-    max_id, nn_seq, nn_lbl = nearest_train_match(edited_seq, bundle["train_seqs"], bundle["train_labels"])
+    max_id, nn_seq, nn_lbl = nearest_train_match(edited_seq, tuple(bundle["train_seqs"]), tuple(bundle["train_labels"]))
 
     tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
         "1. Live Triage",
@@ -1416,7 +1417,7 @@ def main():
                 gen_seq = dn_res["gen_seq"]
                 traj = dn_res["traj"]
                 gp, _, gsumm, gcset, _, _, _ = score_peptide(bundle, gen_seq)
-                g_id, _, _ = nearest_train_match(gen_seq, bundle["train_seqs"], bundle["train_labels"])
+                g_id, _, _ = nearest_train_match(gen_seq, tuple(bundle["train_seqs"]), tuple(bundle["train_labels"]))
                 st.success(
                     f"**Seed:** `{dn_res['seed_orig']}` (P={p_step1:.3f})  ->  **Masked:** `{dn_res['masked']}`  ->  "
                     f"**Synthesized:** `{gen_seq}` (P={gp:.3f}, delta={gp - p_step1:+.3f}, Train ID={g_id*100:.1f}%, SPPS={gsumm['spps_status']})"
