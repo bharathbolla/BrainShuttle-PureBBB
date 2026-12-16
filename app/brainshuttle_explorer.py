@@ -147,7 +147,10 @@ def inject_css():
             color: #FFFFFF !important; padding: 20px 26px; border-radius: 12px;
             margin-bottom: 18px; border-left: 6px solid #009E73;
         }
-        .bs-hero h1, .bs-hero p, .bs-hero * { color: #FFFFFF !important; opacity: 1 !important; }
+        .stApp .bs-hero, .stApp .bs-hero h1, .stApp .bs-hero h1 *, .stApp .bs-hero p, .stApp .bs-hero * {
+            color: #FFFFFF !important;
+            opacity: 1 !important;
+        }
         .bs-hero h1 { font-size: 1.75rem; margin: 0 0 6px 0; }
         .bs-hero p { font-size: 0.95rem; margin: 0; }
         .kpi-card {
@@ -940,8 +943,8 @@ def main():
     st.markdown(
         """
         <div class="bs-hero">
-            <h1>🧠 BrainShuttle-Explorer</h1>
-            <p>Zero-Leakage Blood-Brain Barrier Peptide Triage, Distance-Weighted Conformal Calibration, 33-Layer Causal Circuits &amp; Live De Novo Masked 3D Peptide Synthesis</p>
+            <div style="color:#FFFFFF !important;font-size:1.75rem;font-weight:700;margin:0 0 6px 0;line-height:1.25;">🧠 BrainShuttle-Explorer</div>
+            <div style="color:#FFFFFF !important;font-size:0.95rem;font-weight:400;margin:0;line-height:1.4;">Zero-Leakage Blood-Brain Barrier Peptide Triage, Distance-Weighted Conformal Calibration, 33-Layer Causal Circuits &amp; Live De Novo Masked 3D Peptide Synthesis</div>
         </div>
         """,
         unsafe_allow_html=True,
