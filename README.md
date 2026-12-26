@@ -17,7 +17,7 @@
 </div>
 
 <p align="center">
-  <img src="figures/readme_v5/Scheme1_Editorial_Workflow_v5.png" width="96%" alt="BrainShuttle Four-Stage Leak-Free Experimental Workflow (Editorial v5)"/>
+  <img src="figures/readme_v5/01_Scheme1_Workflow_GitHub.png" width="98%" alt="BrainShuttle Four-Stage Leak-Free Experimental Workflow (GitHub Large-Font Edition)"/>
 </p>
 <p align="center">
   <em><b>Scheme 1. Four-Stage Leak-Free Experimental Workflow (JCIM v5 Editorial Overview).</b> Homology-isolated curation (N = 744, 407 islands), multi-pLM intermediate-layer probing and precision-first conformal triage, all-33-layer Top-K SAE causal patching and live steering, and anti-Goodhart blind verification.</em>
@@ -31,18 +31,10 @@
 Standard protein splitting tools (`CD-HIT`, `MMseqs2`, `GraphPart`) rely on global alignment alone and miss three real short-peptide leakage pathways: short-inside-long carriers, shared bioactive 5-mers, and reversed retro-peptides. Our four-rule connected-component graph locks all **744 curated linear L-peptides** into **407 disconnected islands** (`Train_CV = 557` across 263 islands, `Val_Cal = 57` across 47 islands, SHA-256 locked `Test_Holdout = 130` across 97 islands) with **0 cross-split edges** across all `276,396` pairs (`111,569` cross-split pairs audited). Leave-rule-out ablation proves Rules 1+2 alone miss **376 direct edges (160 component links)** caught by Rule 3 (5-mer LCS) and **6 unique retro-peptide links** caught by Rule 4, while naive random 5-fold CV inflates pLM AUROC by **`+0.06` to `+0.08`**.
 
 <p align="center">
-  <img src="figures/readme_v5/Table_GraphPart_vs_4Rule_Editorial_v5.png" width="94%" alt="Why Standard Splitting Tools Fail: GraphPart vs 4-Rule Short-Peptide Graph"/>
-</p>
-
-<p align="center">
-  <img src="figures/readme_v5/Fig_407Island_Homology_Network_v5.png" width="94%" alt="Real 744-Peptide Homology Network: 407 Disconnected Islands and Zero Cross-Split Edges"/>
-</p>
-
-<p align="center">
-  <img src="supplementary_figures/FigS14_4Rule_Ablation_and_RandomCV_Inflation.png" width="94%" alt="4-Rule Homology Ablation and Random-CV Leakage Inflation"/>
+  <img src="figures/readme_v5/02_Leakage_and_RandomCV_GitHub.png" width="98%" alt="Four-Rule Homology Ablation and Random-CV Leakage Inflation (GitHub Large-Font Edition)"/>
 </p>
 <p align="center">
-  <em><b>Data Integrity &amp; Leakage Audit (Main Figure 1; Supporting Figures S12–S15).</b> Top: GraphPart vs. 4-Rule short-peptide comparison. Middle: Realized 407-island network with zero cross-split edges. Bottom: 4-rule ablation and random-CV inflation (+0.06 to +0.08 for pLMs vs. +0.04 for Bio44).</em>
+  <em><b>Data Integrity &amp; Leakage Audit (Main Figure 1; Supporting Figures S12–S15).</b> Left: 4-rule leave-rule-out ablation across 276,396 pairs (0 actual leaks). Right: Random-CV AUROC inflation (+0.06 to +0.08 for pLMs vs. +0.04 for Bio44).</em>
 </p>
 
 ---
@@ -66,14 +58,10 @@ Across **three independent protein language model families** (`ESM-2 650M`, `Pro
 | **Tri-PLM Orthogonal Multimodal** | **LOFO stack: Bio44/RDKit + ESM-2 + SAE + ProtT5 + ESM-C** | **0.76 ± 0.04** | **n/a** | **0.72** | **0.65** | **0.39** | **0.71** | **0.19** |
 
 <p align="center">
-  <img src="figures/Fig2_PeakLaw_and_TestGeneralization_v3.png" width="94%" alt="Cross-Architecture Intermediate-Layer Peak Law and Locked Holdout Generalization"/>
-</p>
-
-<p align="center">
-  <img src="supplementary_figures/FigS16_iFeature_Standalone_and_TopModel_Fusion.png" width="94%" alt="Official iFeature Standalone and Top-Model Logit Fusion Benchmark"/>
+  <img src="figures/readme_v5/03_PeakLaw_and_iFeature_GitHub.png" width="98%" alt="Intermediate-Layer Peak Law and Official iFeature Negative Control (GitHub Large-Font Edition)"/>
 </p>
 <p align="center">
-  <em><b>Main Figure 2 &amp; Supporting Figure S16.</b> Top: Intermediate-layer peak law across ESM-2, ProtT5-XL, and ESM-C and locked holdout generalization. Bottom: Official iFeature negative ablation showing BioChem-62 (0.75) outperforming iFeature-Core (0.67) and iFeature-Full (0.68) with 0/16 fusions improved.</em>
+  <em><b>Main Figure 2 &amp; Supporting Figure S16.</b> Left: Intermediate-layer peak law across ESM-2, ProtT5-XL, and ESM-C. Right: Official iFeature negative control showing compact BioChem-62 (0.75) outperforming iFeature-Core (0.67) and iFeature-Full (0.68) with 0/16 fusions improved.</em>
 </p>
 
 ---
@@ -82,14 +70,10 @@ Across **three independent protein language model families** (`ESM-2 650M`, `Pro
 Tuning precision-first operating points strictly inside training CV cuts unseen false positives across 78 holdout negatives from 12–15 down to **0–3 FP**: **`ProtT5-XL` at `Prec90` reaches `100.0%` PPV (`9 TP / 0 FP`)**, **`ESM-2 + Soft-APD3` at `Prec85` delivers `87.0%` PPV (`20 TP / 3 FP`)**, and **`ProtT5-XL F0.5` reaches `24 TP / 4 FP` (`85.7%` PPV)**. Under low-homology shift (`<40%` ID, `n = 89`), **Mondrian and Mondrian + Distance-Weighted conformal calibration** restore **`0.89–0.91` empirical coverage** without touching the locked test set.
 
 <p align="center">
-  <img src="figures/Fig3_PrecisionFirst_and_CircuitShift_v3.png" width="94%" alt="Precision-First Wet-Lab Screening Frontier and Legacy vs Clean Causal Shift"/>
-</p>
-
-<p align="center">
-  <img src="figures/Fig8_DistanceWeighted_Conformal_v4.png" width="94%" alt="Mondrian and Distance-Weighted Covariate-Shift Conformal Calibration (Main Figure 4)"/>
+  <img src="figures/readme_v5/04_Precision_and_Conformal_GitHub.png" width="98%" alt="Precision-First Wet-Lab Triage and Low-Homology Conformal Coverage (GitHub Large-Font Edition)"/>
 </p>
 <p align="center">
-  <em><b>Main Figures 3 &amp; 4.</b> Top: Precision-first synthesis triage (0–3 FP) and legacy-to-clean causal rewiring. Bottom: Mondrian and distance-weighted covariate-shift conformal coverage restoration on low-homology (&lt;40% ID) scaffolds.</em>
+  <em><b>Main Figures 3 &amp; 4.</b> Left: Precision-first synthesis triage cutting wasted wells from 14 FP down to 0–4 FP. Right: Mondrian (0.90) and Mondrian + Distance-Weighted (0.89) conformal coverage restoration on low-homology (&lt;40% ID) scaffolds.</em>
 </p>
 
 ---
@@ -103,15 +87,10 @@ Our v5 audit further resolved grouped-SAE regression and polysemanticity across 
 - **3-Seed Top-K Sparsity Sweep (`k = 16, 32, 64`, `Fig S23`):** Higher `k` lifts unseen test `R²` (`L7: 0.29 → 0.38`; `L26–L29: 0.55–0.60 → 0.62–0.65`) while preserving `L7` as peak purity margin (`0.13–0.14`), with near-ceiling `0.99` train `R²` documenting expected finite-sample overfitting.
 
 <p align="center">
-  <img src="figures/Fig4_All33_Causal_Circuits_v3.png" width="94%" alt="All-33-Layer SAE Dynamics, Causal Necessity, Orthogonal Steering, and Cross-Scale Audit (Main Figure 5)"/>
+  <img src="figures/readme_v5/05_GroupedSAE_and_Polysemanticity_GitHub.png" width="98%" alt="Grouped-SAE Root-Cause Fix and Split-Band Polysemanticity (GitHub Large-Font Edition)"/>
 </p>
-
 <p align="center">
-  <img src="supplementary_figures/FigS18_GroupedSAE_8Concept_Unstandardized_Rule.png" width="94%" alt="8-Concept Comparison of Single Switch vs Old Bundle vs Pruned Unstandardized Rule"/>
-</p>
-
-<p align="center">
-  <img src="supplementary_figures/FigS20_Polysemanticity_HighPurity_Band_070_to_100.png" width="94%" alt="High-Purity Polysemanticity Band (0.70 to 1.00): 176/176 Strictly Diagonal"/>
+  <em><b>Supporting Figures S17–S20.</b> Left: Dropping StandardScaler and enforcing min_active ≥ 10 lifts Acidic D/E L26 OOF r from 0.50 to 0.86–0.88. Right: Split-band polysemanticity showing 176/176 (100.0%) strictly diagonal monosemantic switches in the 0.70–1.00 band.</em>
 </p>
 
 ---
@@ -120,15 +99,11 @@ Our v5 audit further resolved grouped-SAE regression and polysemanticity across 
 We draw a strict methodological boundary between **encoder-only diagnostic activation steering** (Paper 1: `model.esm(...)`, zero `[MASK]`, zero `lm_head`, **zero amino acids changed**) and **masked-language de novo generation** (Paper 3: `[MASK]` + `lm_head` writing novel sequences). Because live ESM-2 residue-stream L2 norms grow steeply with depth (`L4 = 115`, `L16 = 232`, `L28 = 412`, `L32 = 714`), scaling to `α = 50` (a gentle `7.0%` of `||h_L32||`) lifts L32 orthogonalized median `P(BBB+)` from `0.26 → 0.59` and flips **`45.8%`** of `n = 96` initially negative peptides (`76.0%` raw CAA vs. `2.1%` random control, `p = 1.00 × 10⁻³`), while extreme poly-acidic negatives resist (`0.01 → 0.03`). Cross-fitted **LinearDML** (`3/3` refutations passed) confirms causal effects for **Arg/Trp (`+0.44`)** and **Acidic D/E (`−0.18`)**, while exact **TreeSHAP** shows `SAE-32` cuts length-proxy split hijacking **`2.4×`** relative to `PCA-32` (`18.4%` vs. `43.6%`).
 
 <p align="center">
-  <img src="figures/readme_v5/Scheme_Diagnostic_vs_Generative_Steering_v5.png" width="94%" alt="Diagnostic Activation Steering vs Generative De Novo Design (Editorial v5)"/>
+  <img src="figures/readme_v5/06_Diagnostic_vs_Generative_GitHub.png" width="98%" alt="Diagnostic Activation Steering vs De Novo Design (GitHub Large-Font Edition)"/>
 </p>
 
 <p align="center">
-  <img src="supplementary_figures/FigS21_LiveSteering_Alpha_DoseResponse_Cohort.png" width="94%" alt="Live Encoder-Only Steering Dose-Response Across Alpha = 0 to 50"/>
-</p>
-
-<p align="center">
-  <img src="supplementary_figures/FigS25_LinearDML_Causality_and_Exact_TreeSHAP.png" width="94%" alt="Cross-Fitted LinearDML Observational Causality and Exact TreeSHAP"/>
+  <img src="figures/readme_v5/07_LiveSteering_and_DML_GitHub.png" width="98%" alt="Live Encoder-Only Steering Dose-Response and LinearDML Causality (GitHub Large-Font Edition)"/>
 </p>
 
 ---
@@ -137,7 +112,7 @@ We draw a strict methodological boundary between **encoder-only diagnostic activ
 Although handcrafted `BioChem-62` nearly matches pLMs on mixed holdout (`0.75` vs. `0.76`), **four zero-cluster-leakage Leave-Database-Out holdouts** (`B3Pdb`, `DeepB3P3`, `Non-DeepB3P3`, `Non-B3Pred`) prove why orthogonal language models are essential: **`Bio44 + Chem18` collapses to `0.48` AUROC (`MCC = −0.004`) on unseen `Non-B3Pred` peptides**, whereas **`Tri-PLM Orthogonal Consensus` and `Grand Multimodal Stack` preserve `0.70` mean LDO AUROC (`+0.15` on `Non-B3Pred`) and lowest calibration error (`0.24` Brier)**.
 
 <p align="center">
-  <img src="figures/Fig7_LDO_CrossSource_OOD_v4.png" width="94%" alt="Four-Regime Zero-Cluster-Leakage Cross-Source Leave-Database-Out OOD Stress Test (Main Figure 8)"/>
+  <img src="figures/readme_v5/08_LDO_OOD_StressTest_GitHub.png" width="98%" alt="Four-Regime Zero-Cluster-Leakage Cross-Source Leave-Database-Out OOD Stress Test (GitHub Large-Font Edition)"/>
 </p>
 
 ---
