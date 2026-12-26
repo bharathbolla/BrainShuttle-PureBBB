@@ -1,0 +1,15 @@
+model,source_key,layers_used,test_auroc,auroc_3seed_sem,boot_se,auroc_ci95,seed_note,lt40_auroc,cal_f1,cal_mcc,test_auprc,test_brier
+Static 3D Conformer Control (ETKDGv3),OB:B3a_Bio3D_WW35_Only,Zero-pLM (3D WW35 vacuum),0.6632,,0.049,"[0.57, 0.76]",LOFO/fixed stack (see boot SE),0.5741,0.5862,0.2638,0.5557,0.2297
+2D Graph Edge-MPNN,TE:M2_EdgeMPNN_Mean,Zero-pLM (2D all-atom graph),0.6953,0.0078,0.0476,"[0.60, 0.78]",0.692 ± 0.008 (3-seed),0.598,0.5745,0.3425,0.6351,0.2123
+CatBoost (Bio44),TE:M1_CatBoost,Zero-pLM (Bio44),0.7325,0.0,0.0446,"[0.64, 0.82]",Deterministic (0.000),0.7075,0.6179,0.3028,0.6299,0.2026
+Logistic Regression (Bio44),TE:M1_LR,Zero-pLM (Bio44),0.7362,0.0,0.0459,"[0.65, 0.83]",Deterministic (0.000),0.7143,0.6316,0.311,0.6295,0.2001
+Zero-pLM BioChem-62 Ensemble,OC:C1b_Control_Bio44_Chem18_Only,Zero-pLM (Bio44 + RDKit Chem18),0.7495,,0.0457,"[0.66, 0.84]",LOFO/fixed stack (see boot SE),0.7143,0.6612,0.3901,0.6629,0.1937
+ESM-2 650M (LoRA Fine-Tuned),TE:M7_UnifiedLoRA,ESM-2 650M Top-4 Blocks (r=8),0.6896,0.006,0.0477,"[0.59, 0.78]",0.688 ± 0.006 (3-seed),0.6279,0.614,0.3207,0.6019,0.2172
+ESM-2 650M (Terminal L33),TE:M5a_L33,ESM-2 650M L33 (Final),0.7396,0.0,0.0447,"[0.65, 0.82]",Deterministic (0.000),0.7109,0.6016,0.2712,0.6921,0.1968
+ESM-2 Top-K SAE (Peak Layer),TE:M6_TopKSAE_Peak,ESM-2 650M Peak SAE (K=32),0.7409,0.005,0.0457,"[0.65, 0.83]",0.736 ± 0.005 (3-seed),0.6673,0.5825,0.3087,0.6324,0.2013
+ESM-C 600M (Terminal L36),OB:B2_ESMC600M_LastLayer_L36,ESM-C 600M L36 (Final),0.749,,0.0442,"[0.66, 0.83]",LOFO/fixed stack (see boot SE),0.7204,0.6538,0.4231,0.6264,0.2002
+ProtT5-XL (Multi-Station),OB:B1_ProtT5_MultiStation,ProtT5-XL Int + Deep Stations,0.7532,,0.0441,"[0.66, 0.84]",LOFO/fixed stack (see boot SE),0.7122,0.6364,0.3227,0.728,0.1901
+ESM-2 Multi-Station + Soft-APD3,OC:C2b_ESM2_MultiStation_SoftAPD3,"ESM-2 L6-8, L24-32 + Soft-APD3",0.7539,,0.045,"[0.66, 0.84]",LOFO/fixed stack (see boot SE),0.6973,0.6408,0.4052,0.7131,0.1879
+Multi-Station ESM-2 Multimodal,OB:M9_Locked_Ref_Check,"Bio44/RDKit + ESM-2 L6-8, L24-32 + SAE + LoRA",0.7601,,0.0445,"[0.67, 0.85]",LOFO/fixed stack (see boot SE),0.7082,0.6667,0.4778,0.6918,0.1915
+Tri-PLM Consensus,OB:B4_TriPLM_Orthogonal_Consensus,ESM-2 + ProtT5-XL + ESM-C 600M,0.7613,,0.0447,"[0.67, 0.85]",LOFO/fixed stack (see boot SE),0.7286,0.6545,0.4043,0.7301,0.1915
+Tri-PLM Orthogonal Multimodal,OB:M11_OptionB_GrandOrthogonalMultimodal,Bio44/RDKit + ESM-2 + SAE + ProtT5 + ESM-C,0.7645,,0.0438,"[0.68, 0.85]",LOFO/fixed stack (see boot SE),0.7211,0.6486,0.3911,0.71,0.1896

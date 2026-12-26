@@ -2,12 +2,12 @@
 
 # BrainShuttle: Mechanistic Circuit Disentanglement and Homology-Isolated Modeling of Blood-Brain Barrier Shuttle Peptides
 
-**Bharath Kumar Bolla** (Novartis, Hyderabad, India) & **Raghavender Surya Upadhyayula** (Amgen, Hyderabad, India)
+**Bharath Kumar Bolla** (Novartis, Hyderabad, India), **Raghavender Surya Upadhyayula** (Amgen, Hyderabad, India), & **Pratiti Bhadra\*** (CEN-ASAI, Amrita Vishwa Vidyapeetham, Coimbatore, India; `b_pratiti@cb.amrita.edu`)
 
 **100% open-source, four-criterion homology-isolated blood-brain barrier (BBB) peptide benchmarking (`N = 744` linear 5–30 aa L-peptides, 111,569 pairs audited), a cross-architecture intermediate-layer peak law across `ESM-2 650M`, `ProtT5-XL`, and `ESM-C 600M`, precision-first wet-lab screening (`0–3` FP), four-regime Leave-Database-Out OOD validation, Mondrian & distance-weighted conformal calibration, an all-33-layer Top-K Sparse Autoencoder causal circuit atlas (`135,168` switches + single-head `L30H4` disulfide patching), and a live interactive web platform (`BrainShuttle-Explorer`).**
 
-[![Manuscript](https://img.shields.io/badge/Manuscript-Full_DOCX-0F2942?style=for-the-badge)](paper/BrainShuttle_PureBBB_Manuscript_v4.docx)
-[![Supporting Info](https://img.shields.io/badge/Supplement-Tables_S1--S18_%2B_Figs_S1--S13-047857?style=for-the-badge)](paper/BrainShuttle_PureBBB_Supporting_Information_v4.docx)
+[![Manuscript](https://img.shields.io/badge/Manuscript-JCIM_v5_DOCX-0F2942?style=for-the-badge)](paper/BrainShuttle_PureBBB_Manuscript_v5.docx)
+[![Supporting Info](https://img.shields.io/badge/Supplement-Tables_S1--S21_%2B_Figs_S1--S25-047857?style=for-the-badge)](paper/BrainShuttle_PureBBB_Supporting_Information_v5.docx)
 [![Live Web App](https://img.shields.io/badge/Live_App-BrainShuttle--Explorer-003366?style=for-the-badge&logo=streamlit&logoColor=white)](https://brainshuttle-explorer-189627569441.us-central1.run.app)
 [![Datasets](https://img.shields.io/badge/Datasets-N%3D744_SHA256_Locked-0F766E?style=for-the-badge)](data/curated_splits/)
 [![All-33-Layer Atlas](https://img.shields.io/badge/Excel_Atlases-135%2C168_SAE_Switches-7C3AED?style=for-the-badge)](paper/)
