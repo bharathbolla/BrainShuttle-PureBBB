@@ -1018,9 +1018,11 @@ def main():
               <strong>Authors</strong>
               Bharath Kumar Bolla<br/>
               Raghavender Surya Upadhyayula<br/>
-              Pratiti Bhadra (Corresponding)<br/><br/>
-              <strong>GPU Compute Support</strong>
-              Generously supported by <a href="https://jarvislabs.ai/products/vm" target="_blank" style="color:#0F2B5B;font-weight:700;text-decoration:underline;">Jarvis Labs AI</a>
+              Pratiti Bhadra (Corresponding)
+              <div style="margin-top:10px;padding:8px 10px;border:1.5px solid #0F2B5B;border-radius:8px;background:#F4F8FD;">
+                <strong style="color:#0F2B5B;">GPU Compute Credits</strong><br/>
+                Generously supported by <a href="https://jarvislabs.ai/products/vm" target="_blank" style="color:#0F2B5B;font-weight:700;text-decoration:underline;">Jarvis Labs AI</a>
+              </div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1035,7 +1037,7 @@ def main():
     prob, contribs, summ, cset, cset_accent, gate, gate_accent = score_peptide(bundle, edited_seq)
     max_id, nn_seq, nn_lbl = nearest_train_match(edited_seq, tuple(bundle["train_seqs"]), tuple(bundle["train_labels"]))
 
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
         "1. Live Triage",
         "2. 33-Layer Circuits",
         "3. LDO & Conformal",
@@ -1043,6 +1045,7 @@ def main():
         "5. Top-24 Atlas",
         "6. Benchmarks",
         "7. Model Card",
+        "8. Acknowledgments",
     ])
 
     # =========================================================================
@@ -1555,7 +1558,42 @@ def main():
             - Predictions apply to unmodified canonical 5-30 AA L-peptides; cyclic, stapled, or D-amino-acid analogues fall outside the calibrated applicability domain.
 
             **Acknowledgments & GPU Compute Support:**
-            - We gratefully acknowledge **[Jarvis Labs AI](https://jarvislabs.ai/products/vm)** for generous GPU compute support and high-memory cloud virtual machine infrastructure that powered our multi-PLM feature extraction, all-33-layer Top-K SAE training, live causal steering sweeps, and blind cross-architecture verification.
+            - See **Tab 8 (Acknowledgments)** for full GPU compute infrastructure credits to **[Jarvis Labs AI](https://jarvislabs.ai/products/vm)**.
+            """
+        )
+
+    # =========================================================================
+    # TAB 8: ACKNOWLEDGMENTS
+    # =========================================================================
+    with tab8:
+        st.subheader("Acknowledgments & Compute Infrastructure")
+        st.markdown(
+            """
+            <div style="padding:16px 20px;border:1.5px solid #0F2B5B;border-radius:10px;background:#F4F8FD;margin-bottom:16px;">
+              <h4 style="margin:0 0 8px 0;color:#0F2B5B;">GPU Compute Infrastructure — Jarvis Labs AI</h4>
+              <p style="margin:0;color:#111827;font-size:15px;line-height:1.6;">
+                We gratefully acknowledge <a href="https://jarvislabs.ai/products/vm" target="_blank" style="color:#0F2B5B;font-weight:700;text-decoration:underline;"><strong>Jarvis Labs AI</strong></a>
+                for their generous GPU compute support and high-memory cloud virtual machine infrastructure
+                (<code>https://jarvislabs.ai/products/vm</code>). Their cloud GPU resources powered our
+                multi-PLM representation extraction (<strong>ESM-2 650M</strong>, <strong>ProtT5-XL</strong>,
+                and <strong>ESM-C 600M</strong>), all-33-layer Top-K sparse autoencoder (SAE) training,
+                live activation-steering causal sweeps, and blind cross-architecture verification of our
+                de novo BBB shuttle candidates.
+              </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            """
+            **Research Team:**
+            - **Bharath Kumar Bolla**
+            - **Raghavender Surya Upadhyayula**
+            - **Pratiti Bhadra** (Corresponding Author — `b_pratiti@cb.amrita.edu`)
+
+            **Open-Source & Curated Resources:**
+            - Experimental BBB peptide curation from **B3Pdb** and cleaved mature negative peptides from **UniProt/Swiss-Prot**.
+            - Open-weight protein language models from Meta AI (**ESM-2 650M**), Rostlab (**ProtT5-XL**), and EvolutionaryScale (**ESM-C 600M**), alongside **RDKit**, **Streamlit**, and **Plotly**.
             """
         )
 
