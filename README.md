@@ -6,8 +6,9 @@
 
 **100% open-source, four-criterion homology-isolated blood-brain barrier (BBB) peptide benchmarking (`N = 744` linear 5–30 aa L-peptides, 276,396 pairs audited, 0 leaks), a cross-architecture intermediate-layer peak law across `ESM-2 650M`, `ProtT5-XL`, and `ESM-C 600M`, official `iFeature` negative ablation, precision-first wet-lab screening (`0–3` FP), four-regime Leave-Database-Out OOD validation, Mondrian & distance-weighted conformal calibration, an all-33-layer Top-K Sparse Autoencoder causal circuit atlas (`135,168` switches + live `α = 0–50` encoder-only steering + LinearDML/TreeSHAP), and a live interactive web platform (`BrainShuttle-Explorer`).**
 
-[![Manuscript](https://img.shields.io/badge/Manuscript-JCIM_v5_DOCX-7A1F2B?style=for-the-badge)](paper/BrainShuttle_PureBBB_Manuscript_v5.docx)
-[![Supporting Info](https://img.shields.io/badge/Supplement-Tables_S1--S21_%2B_Figs_S1--S25-2B455E?style=for-the-badge)](paper/BrainShuttle_PureBBB_Supporting_Information_v5.docx)
+[![Manuscript](https://img.shields.io/badge/Manuscript-JCIM_v6_DOCX-7A1F2B?style=for-the-badge)](paper/BrainShuttle_PureBBB_Manuscript_v6.docx)
+[![Supporting Info](https://img.shields.io/badge/Supplement-Tables_S1--S21_%2B_Figs_S1--S25-2B455E?style=for-the-badge)](paper/BrainShuttle_PureBBB_Supporting_Information_v6.docx)
+[![GPU Compute](https://img.shields.io/badge/GPU_Compute-Jarvis_Labs_AI-0B5394?style=for-the-badge)](https://jarvislabs.ai/products/vm)
 [![Live Web App](https://img.shields.io/badge/Live_App-BrainShuttle--Explorer-0F766E?style=for-the-badge&logo=streamlit&logoColor=white)](https://brainshuttle-explorer-189627569441.us-central1.run.app)
 [![Datasets](https://img.shields.io/badge/Datasets-N%3D744_SHA256_Locked-1E5631?style=for-the-badge)](data/curated_splits/)
 [![All-33-Layer Atlas](https://img.shields.io/badge/Excel_Atlases-135%2C168_SAE_Switches-6D28D9?style=for-the-badge)](paper/)
@@ -20,7 +21,7 @@
   <img src="figures/readme_v5/01_Scheme1_Workflow_GitHub.png" width="98%" alt="BrainShuttle Four-Stage Leak-Free Experimental Workflow (GitHub Large-Font Edition)"/>
 </p>
 <p align="center">
-  <em><b>Scheme 1. Four-Stage Leak-Free Experimental Workflow (JCIM v5 Editorial Overview).</b> Homology-isolated curation (N = 744, 407 islands), multi-pLM intermediate-layer probing and precision-first conformal triage, all-33-layer Top-K SAE causal patching and live steering, and anti-Goodhart blind verification.</em>
+  <em><b>Scheme 1. Four-Stage Leak-Free Experimental Workflow (JCIM v5 Editorial Overview).</b> Homology-isolated curation (N = 744, 407 islands), multi-PLM intermediate-layer probing and precision-first conformal triage, all-33-layer Top-K SAE causal patching and live steering, and anti-Goodhart blind verification.</em>
 </p>
 
 ---
@@ -28,13 +29,13 @@
 ## Visual Walkthrough of Core Scientific Findings (JCIM v5)
 
 ### 1. Four-Rule Homology Isolation, 407 Disconnected Islands & Random-CV Leakage Audit
-Standard protein splitting tools (`CD-HIT`, `MMseqs2`, `GraphPart`) rely on global alignment alone and miss three real short-peptide leakage pathways: short-inside-long carriers, shared bioactive 5-mers, and reversed retro-peptides. Our four-rule connected-component graph locks all **744 curated linear L-peptides** into **407 disconnected islands** (`Train_CV = 557` across 263 islands, `Val_Cal = 57` across 47 islands, SHA-256 locked `Test_Holdout = 130` across 97 islands) with **0 cross-split edges** across all `276,396` pairs (`111,569` cross-split pairs audited). Leave-rule-out ablation proves Rules 1+2 alone miss **376 direct edges (160 component links)** caught by Rule 3 (5-mer LCS) and **6 unique retro-peptide links** caught by Rule 4, while naive random 5-fold CV inflates pLM AUROC by **`+0.06` to `+0.08`**.
+Standard protein splitting tools (`CD-HIT`, `MMseqs2`, `GraphPart`) rely on global alignment alone and miss three real short-peptide leakage pathways: short-inside-long carriers, shared bioactive 5-mers, and reversed retro-peptides. Our four-rule connected-component graph locks all **744 curated linear L-peptides** into **407 disconnected islands** (`Train_CV = 557` across 263 islands, `Val_Cal = 57` across 47 islands, SHA-256 locked `Test_Holdout = 130` across 97 islands) with **0 cross-split edges** across all `276,396` pairs (`111,569` cross-split pairs audited). Leave-rule-out ablation proves Rules 1+2 alone miss **376 direct edges (160 component links)** caught by Rule 3 (5-mer LCS) and **6 unique retro-peptide links** caught by Rule 4, while naive random 5-fold CV inflates PLM AUROC by **`+0.06` to `+0.08`**.
 
 <p align="center">
   <img src="figures/readme_v5/02_Leakage_and_RandomCV_GitHub.png" width="98%" alt="Four-Rule Homology Ablation and Random-CV Leakage Inflation (GitHub Large-Font Edition)"/>
 </p>
 <p align="center">
-  <em><b>Data Integrity &amp; Leakage Audit (Main Figure 1; Supporting Figures S12–S15).</b> Left: 4-rule leave-rule-out ablation across 276,396 pairs (0 actual leaks). Right: Random-CV AUROC inflation (+0.06 to +0.08 for pLMs vs. +0.04 for Bio44).</em>
+  <em><b>Data Integrity &amp; Leakage Audit (Main Figure 1; Supporting Figures S12–S15).</b> Left: 4-rule leave-rule-out ablation across 276,396 pairs (0 actual leaks). Right: Random-CV AUROC inflation (+0.06 to +0.08 for PLMs vs. +0.04 for Bio44).</em>
 </p>
 
 ---
@@ -48,7 +49,7 @@ Across **three independent protein language model families** (`ESM-2 650M`, `Pro
 | `iFeature-Core` (External Control, 596D) | 12 peptide-safe `iFeature` blocks (LR+RF+XGB) | 0.67 | n/a | — | 0.53 | 0.26 | 0.55 | 0.22 |
 | `iFeature-Full` (External Control, 3,464D) | 19 peptide-safe `iFeature` blocks (LR+RF+XGB) | 0.68 | n/a | — | 0.53 | 0.32 | 0.59 | 0.22 |
 | 2D Graph `Edge-MPNN` | Pure 2D all-atom RDKit graph (18D atom + 6D bond) | 0.70 ± 0.05 | 0.008 | 0.60 | 0.57 | 0.34 | 0.64 | 0.21 |
-| **Zero-pLM `BioChem-62` Ensemble** | **Bio44 + RDKit Chem18 (62D; LR + CatBoost)** | **0.75 ± 0.05** | **n/a** | **0.71** | **0.66** | **0.39** | **0.66** | **0.19** |
+| **Zero-PLM `BioChem-62` Ensemble** | **Bio44 + RDKit Chem18 (62D; LR + CatBoost)** | **0.75 ± 0.05** | **n/a** | **0.71** | **0.66** | **0.39** | **0.66** | **0.19** |
 | `ESM-2 650M` (LoRA Fine-Tuned) | Top 4 blocks (`r = 8`, `α = 16`) | 0.69 ± 0.05 | 0.006 | 0.63 | 0.61 | 0.32 | 0.60 | 0.22 |
 | `ESM-2 650M` (Terminal L33) | Frozen L33 dense embeddings (1,280D) | 0.74 ± 0.04 | 0.000 | 0.71 | 0.60 | 0.27 | 0.69 | 0.20 |
 | `ESM-2` Top-K SAE (Peak Layer) | Frozen peak-layer Top-K SAE (4,096D, `K = 32`) | 0.74 ± 0.05 | 0.005 | 0.67 | 0.58 | 0.31 | 0.63 | 0.20 |
@@ -109,7 +110,7 @@ We draw a strict methodological boundary between **encoder-only diagnostic activ
 ---
 
 ### 6. Cross-Source Leave-Database-Out (LDO) OOD Stress Test (Main Figure 8)
-Although handcrafted `BioChem-62` nearly matches pLMs on mixed holdout (`0.75` vs. `0.76`), **four zero-cluster-leakage Leave-Database-Out holdouts** (`B3Pdb`, `DeepB3P3`, `Non-DeepB3P3`, `Non-B3Pred`) prove why orthogonal language models are essential: **`Bio44 + Chem18` collapses to `0.48` AUROC (`MCC = −0.004`) on unseen `Non-B3Pred` peptides**, whereas **`Tri-PLM Orthogonal Consensus` and `Grand Multimodal Stack` preserve `0.70` mean LDO AUROC (`+0.15` on `Non-B3Pred`) and lowest calibration error (`0.24` Brier)**.
+Although handcrafted `BioChem-62` nearly matches PLMs on mixed holdout (`0.75` vs. `0.76`), **four zero-cluster-leakage Leave-Database-Out holdouts** (`B3Pdb`, `DeepB3P3`, `Non-DeepB3P3`, `Non-B3Pred`) prove why orthogonal language models are essential: **`Bio44 + Chem18` collapses to `0.48` AUROC (`MCC = −0.004`) on unseen `Non-B3Pred` peptides**, whereas **`Tri-PLM Orthogonal Consensus` and `Grand Multimodal Stack` preserve `0.70` mean LDO AUROC (`+0.15` on `Non-B3Pred`) and lowest calibration error (`0.24` Brier)**.
 
 <p align="center">
   <img src="figures/readme_v5/08_LDO_OOD_StressTest_GitHub.png" width="98%" alt="Four-Regime Zero-Cluster-Leakage Cross-Source Leave-Database-Out OOD Stress Test (GitHub Large-Font Edition)"/>
@@ -141,7 +142,7 @@ streamlit run app/brainshuttle_explorer.py --server.port=8501
 BrainShuttle-PureBBB/
 ├── paper/                      # JCIM v5 & v4 Manuscript DOCX, Supporting Information DOCX, and Excel SAE Atlases (S1, S2)
 ├── data/curated_splits/        # SHA-256 locked train_cv (557), val_cal (57), test_holdout (130), and lock manifests
-├── scripts/                    # Reproducible curation, multi-pLM, iFeature, LDO OOD, conformal, SAE, steering & DML scripts
+├── scripts/                    # Reproducible curation, multi-PLM, iFeature, LDO OOD, conformal, SAE, steering & DML scripts
 ├── figures/                    # 300-DPI main manuscript figures, editorial v5 PPT-style showcase visuals, and TOC graphic
 ├── supplementary_figures/      # Complete 300-DPI supporting figures (Figures S1–S25) and Schemes S1–S4
 ├── app/                        # Deployed BrainShuttle-Explorer Streamlit web app, joblib bundle, and Dockerfile
@@ -150,6 +151,10 @@ BrainShuttle-PureBBB/
 ├── environment_lock.txt        # Exact pinned Python environment
 └── LICENSE                     # MIT License
 ```
+
+## Acknowledgments
+
+We gratefully acknowledge **[Jarvis Labs AI](https://jarvislabs.ai/products/vm)** for generous GPU compute support and high-memory cloud virtual machine infrastructure that powered our multi-PLM feature extraction (`ESM-2 650M`, `ProtT5-XL`, `ESM-C 600M`), all-33-layer Top-K sparse autoencoder training, matched-control causal patching, and live encoder-only steering dose-response sweeps.
 
 ## Citation
 

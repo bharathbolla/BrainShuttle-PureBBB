@@ -1017,7 +1017,10 @@ def main():
             <div class="bs-sidebar-authors">
               <strong>Authors</strong>
               Bharath Kumar Bolla<br/>
-              Raghavender Surya Upadhayula
+              Raghavender Surya Upadhyayula<br/>
+              Pratiti Bhadra (Corresponding)<br/><br/>
+              <strong>GPU Compute Support</strong>
+              Generously supported by <a href="https://jarvislabs.ai/products/vm" target="_blank" style="color:#0F2B5B;font-weight:700;text-decoration:underline;">Jarvis Labs AI</a>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1550,6 +1553,9 @@ def main():
             **Key Limitations:**
             - Live Tab 1 and Tab 4 scoring uses the lightweight CPU `PureBBB_BioChem62` model (`Bio44 + RDKit Chem18`) for instant Cloud Run responsiveness; full GPU Tri-PLM (`ESM-2 650M + ProtT5-XL + ESM-C 600M`) scoring and ESM-2 MLM masked generation are provided in the companion GitHub release.
             - Predictions apply to unmodified canonical 5-30 AA L-peptides; cyclic, stapled, or D-amino-acid analogues fall outside the calibrated applicability domain.
+
+            **Acknowledgments & GPU Compute Support:**
+            - We gratefully acknowledge **[Jarvis Labs AI](https://jarvislabs.ai/products/vm)** for generous GPU compute support and high-memory cloud virtual machine infrastructure that powered our multi-PLM feature extraction, all-33-layer Top-K SAE training, live causal steering sweeps, and blind cross-architecture verification.
             """
         )
 
